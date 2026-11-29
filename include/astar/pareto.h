@@ -155,8 +155,8 @@ struct ParetoContext {
 
     ParetoContext(const Problem& p, ParetoWorkspace<Lock>& workspace)
         : problem(p), time_problem(p), dist_problem(p), graph(*p.graph),
-          h_time(*p.graph, p.target, Objective::Time, p.heuristic_config),
-          h_dist(*p.graph, p.target, Objective::Distance, p.heuristic_config), ws(workspace) {
+          h_time(*p.graph, p.target, Objective::Time, p.heuristic_config, p.source),
+          h_dist(*p.graph, p.target, Objective::Distance, p.heuristic_config, p.source), ws(workspace) {
         time_problem.objective = Objective::Time;
         dist_problem.objective = Objective::Distance;
     }
