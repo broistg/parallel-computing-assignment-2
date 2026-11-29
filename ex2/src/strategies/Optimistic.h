@@ -53,9 +53,13 @@ public:
     bool add(int id, const std::string& name) override {
         if (id <= kKeyMin || id >= kKeyMax) return false;  // khóa lính canh được dành riêng, không cho thêm
         while (true) {
-            OptimisticdNode* pred;
-            OptimisticdNode* curr;
-            find(id, pred, curr);
+            OptimisticdNode* pred = head;
+            OptimisticdNode* curr = head->next.load(std::memory_order_acquire);
+            // duyệt qua list để tìm node
+            while (curr->id < id) {
+                pred = curr;
+                curr = curr->next.load(std::memory_order_acquire);
+            }
             std::unique_lock<std::mutex> pred_lock(pred->mutexlock);
             std::unique_lock<std::mutex> curr_lock(curr->mutexlock);
             if (validate(pred, curr)) {
@@ -72,9 +76,13 @@ public:
     bool remove(int id) override {
         if (id <= kKeyMin || id >= kKeyMax) return false;  // không bao giờ gỡ lính canh
         while (true) {
-            OptimisticdNode* pred;
-            OptimisticdNode* curr;
-            find(id, pred, curr);
+            OptimisticdNode* pred = head;
+            OptimisticdNode* curr = head->next.load(std::memory_order_acquire);
+            // duyệt qua list để tìm node
+            while (curr->id < id) {
+                pred = curr;
+                curr = curr->next.load(std::memory_order_acquire);
+            }
             std::unique_lock<std::mutex> pred_lock(pred->mutexlock);
             std::unique_lock<std::mutex> curr_lock(curr->mutexlock);
             if (validate(pred, curr)) {
@@ -91,9 +99,13 @@ public:
     bool contains(int id) override {
         if (id <= kKeyMin || id >= kKeyMax) return false;
         while (true) {
-            OptimisticdNode* pred;
-            OptimisticdNode* curr;
-            find(id, pred, curr);
+            OptimisticdNode* pred = head;
+            OptimisticdNode* curr = head->next.load(std::memory_order_acquire);
+            // duyệt qua list để tìm node
+            while (curr->id < id) {
+                pred = curr;
+                curr = curr->next.load(std::memory_order_acquire);
+            }
             std::unique_lock<std::mutex> pred_lock(pred->mutexlock);
             std::unique_lock<std::mutex> curr_lock(curr->mutexlock);
             if (validate(pred, curr)) {
@@ -164,15 +176,6 @@ public:
 
 private:
     std::atomic<OptimisticdNode*> retired;
-
-    void find(int id, OptimisticdNode*& pred, OptimisticdNode*& curr) {
-        pred = head;
-        curr = head->next.load(std::memory_order_acquire);
-        while (curr->id < id) {
-            pred = curr;
-            curr = curr->next.load(std::memory_order_acquire);
-        }
-    }
 
     void retire(OptimisticdNode* n) {  // ngăn xếp chỉ thêm, giải phóng ở destructor
         OptimisticdNode* top = retired.load(std::memory_order_relaxed);
