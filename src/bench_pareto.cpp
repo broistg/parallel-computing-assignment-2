@@ -42,7 +42,7 @@ static double hypervolume(const std::vector<Point>& points, int64_t ref_t, int64
 
 int main(int argc, char** argv) try {
     auto options = parse_command_line(argc, argv);
-    const auto kKnownOptions = {"snapshot", "profile", "queries", "golden", "algo", "list", "out", "platform", "threads", "reps", "smoke", "rho", "w", "seed", "latency", "list-profile", "diag", "window-div", "window-skip-empty", "window-slack", "batch", "cpus", "allow-unverified-golden", "version"};
+    const auto kKnownOptions = {"snapshot", "profile", "queries", "golden", "algo", "list", "out", "platform", "threads", "reps", "smoke", "rho", "w", "seed", "latency", "list-profile", "diag", "window-div", "window-skip-empty", "window-slack", "batch", "cpus", "allow-unverified-golden", "version", "heuristic", "landmarks", "alt-active", "alt-with-base"};
     if (options.count("version")) { print_version("bench_pareto", kKnownOptions); return 0; }
     require_known_options(options, kKnownOptions);
     auto option = [&](const char* key, const char* fallback) { return options.count(key) ? options[key] : std::string(fallback); };
@@ -80,6 +80,28 @@ int main(int argc, char** argv) try {
     profile.load(profile_path);
     Graph graph;
     graph.load(snapshot_dir, profile);
+    // Optional ALT landmark heuristic (landmarks.h) for both objectives; default "base" leaves every number and output byte unchanged.
+    const std::string heuristic_kind = option("heuristic", "base");
+    if (heuristic_kind != "base" && heuristic_kind != "alt") throw std::runtime_error("--heuristic must be base or alt");
+    Landmarks alt_time_landmarks, alt_dist_landmarks;
+    std::string alt_tag, alt_columns;
+    if (heuristic_kind == "alt") {
+        const int landmark_count = std::stoi(option("landmarks", "4"));
+        heuristic_config.alt_active = std::stoi(option("alt-active", "4"));
+        heuristic_config.alt_only = options.count("alt-with-base") == 0;
+        alt_time_landmarks = Landmarks::build(graph, true, landmark_count);
+        alt_dist_landmarks = Landmarks::build(graph, false, landmark_count);
+        heuristic_config.alt_time = &alt_time_landmarks;
+        heuristic_config.alt_dist = &alt_dist_landmarks;
+        alt_tag = "|alt|" + std::to_string(landmark_count) + "|" + std::to_string(heuristic_config.alt_active) + (heuristic_config.alt_only ? "" : "|gc");
+        const double build_ms = alt_time_landmarks.build_ms + alt_dist_landmarks.build_ms;
+        char buffer[160];
+        std::snprintf(buffer, sizeof buffer, ",alt,%d,%d,%.1f,%s", landmark_count, heuristic_config.alt_active, build_ms,
+                      (to_hex16(alt_time_landmarks.hash) + "/" + to_hex16(alt_dist_landmarks.hash)).c_str());
+        alt_columns = buffer;
+        std::fprintf(stderr, "ALT: %d landmarks (time and dist), %d active per query, built in %.0f ms, hashes %s/%s\n", landmark_count,
+                     heuristic_config.alt_active, build_ms, to_hex16(alt_time_landmarks.hash).c_str(), to_hex16(alt_dist_landmarks.hash).c_str());
+    }
     std::string queries_text = read_file(queries_path);
     std::vector<Query> queries;
     {
@@ -106,7 +128,7 @@ int main(int argc, char** argv) try {
     {
         std::string key = "p1|" + std::to_string(graph.content_hash) + "|" + std::to_string(profile.content_hash) + "|" + queries_text + "|" +
                           std::to_string(heuristic_config.noise_permille) + "|" + std::to_string(heuristic_config.inflation_percent) + "|" +
-                          std::to_string(heuristic_config.noise_seed) + "|" + std::to_string(repetitions);
+                          std::to_string(heuristic_config.noise_seed) + "|" + std::to_string(repetitions) + alt_tag;
         config_id = to_hex16(fnv1a(key));
     }
 
@@ -121,7 +143,7 @@ int main(int argc, char** argv) try {
             "pareto_schema_ver,config_id,platform,smoke,algo,list,lock,threads,pinned,rho_permille,w_percent,query_id,bin,src,dst,dep_ms,"
             "rep,warmup,search_ns,init_ns,front_size,golden_front_size,exact_points_found,hv_ratio_ppm,dominates_golden,path_ok,overflow,"
             "expansions,dead_pops,pruned,labels_created,labels_evicted,dominated_discards,pushes,idle_spins,list_adds,list_add_dups,"
-            "list_pops,list_pop_empty,list_add_ns,list_add_samples,list_pop_ns,list_pop_samples,peak_rss_kb\n");
+            "list_pops,list_pop_empty,list_add_ns,list_add_samples,list_pop_ns,list_pop_samples,peak_rss_kb%s\n", heuristic_kind == "alt" ? ",heuristic,landmarks,alt_active,alt_build_ms,alt_hash" : "");
 
     if (algorithm == "par" && heuristic_config.is_exact()) {
         // Queries without a golden front: the reference is the sequential C++ front (exact heuristic, so both must equal the exact front).
@@ -173,7 +195,7 @@ int main(int argc, char** argv) try {
                 append_list_diag(output_path + ".diag.csv", config_id, algorithm == "seq" ? "pq" : list_entry->list_name, num_threads, query.id, query.distance_bin, repetition, (long long)result.search_ns, l);
             auto u = [](uint64_t value) { return static_cast<unsigned long long>(value); };
             std::fprintf(out, "1,%s,%s,%d,%s,%s,%s,%d,%d,%d,%d,%d,%d,%u,%u,%lld,%d,%d,%lld,%lld,%zu,%lld,%lld,%lld,%lld,%d,%d,"
-                              "%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%ld\n",
+                              "%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%ld%s\n",
                 config_id.c_str(), platform_name.c_str(), is_smoke_run, algorithm.c_str(),
                 algorithm == "seq" ? "pq" : list_entry->list_name, algorithm == "seq" ? "none" : list_entry->lock_name, num_threads,
                 pool.pinned() ? 1 : 0, heuristic_config.noise_permille, heuristic_config.inflation_percent, query.id, query.distance_bin,
@@ -181,7 +203,7 @@ int main(int argc, char** argv) try {
                 (long long)result.init_ns, result.front.size(), golden_size, exact_found, hv_ppm, dominates_golden, result.path_ok ? 1 : 0,
                 result.overflow ? 1 : 0, u(c.expansions), u(c.dead_pops), u(c.pruned), u(c.labels_created), u(c.labels_evicted),
                 u(c.dominated_discards), u(c.pushes), u(c.idle_spins), u(l.adds), u(l.add_dups), u(l.pops), u(l.pop_empty), u(l.add_ns),
-                u(l.add_samples), u(l.pop_ns), u(l.pop_samples), peak_memory_kb());
+                u(l.add_samples), u(l.pop_ns), u(l.pop_samples), peak_memory_kb(), alt_columns.c_str());
         }
     }
     std::fclose(out);

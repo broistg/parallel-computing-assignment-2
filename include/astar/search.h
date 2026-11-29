@@ -151,7 +151,7 @@ inline SearchResult seq_astar(const Problem& problem, SeqWorkspace& workspace) {
     workspace.cost_and_pred.assign(graph.num_nodes, pack_cost_and_pred(kInfiniteCost, 0));
     workspace.expanded_before.assign(graph.num_nodes, 0);
     auto search_start = Clock::now();
-    Heuristic heuristic(graph, problem.target, problem.objective, problem.heuristic_config);
+    Heuristic heuristic(graph, problem.target, problem.objective, problem.heuristic_config, problem.source);
     auto lowest_priority_first = [](const OpenItem& a, const OpenItem& b) { return b < a; };
     std::priority_queue<OpenItem, std::vector<OpenItem>, decltype(lowest_priority_first)> open_set(lowest_priority_first);
     std::vector<uint64_t>& state = workspace.cost_and_pred;
@@ -198,7 +198,7 @@ SearchResult seq_astar_list(const Problem& problem, SeqWorkspace& workspace) {
     workspace.cost_and_pred.assign(graph.num_nodes, pack_cost_and_pred(kInfiniteCost, 0));
     workspace.expanded_before.assign(graph.num_nodes, 0);
     auto search_start = Clock::now();
-    Heuristic heuristic(graph, problem.target, problem.objective, problem.heuristic_config);
+    Heuristic heuristic(graph, problem.target, problem.objective, problem.heuristic_config, problem.source);
     InstrumentedList<List> open_list;
     std::vector<uint64_t>& state = workspace.cost_and_pred;
     state[problem.source] = pack_cost_and_pred(0, problem.source);
@@ -333,7 +333,7 @@ SearchResult par_astar(const Problem& problem, ThreadPool& pool, ParWorkspace& w
     std::mutex flush_mutex;
     InstrumentedList<List> open_list;
     std::atomic<int64_t> pending_items{0};
-    Heuristic heuristic(graph, problem.target, problem.objective, problem.heuristic_config);
+    Heuristic heuristic(graph, problem.target, problem.objective, problem.heuristic_config, problem.source);
     auto& state = workspace.cost_and_pred;
     std::atomic<uint64_t>& target_word = state[problem.target];  // its cost is the incumbent
     state[problem.source].store(pack_cost_and_pred(0, problem.source), std::memory_order_relaxed);
