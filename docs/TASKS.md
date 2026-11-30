@@ -138,6 +138,8 @@ python3 tests/check_gaps.py results/diag_dist.csv
 
 **A.32 (30 Nov): ALT in the per-machine runs.** `tools/experiment.py` has a stage `alt` (calls `tools/alt_experiment.py`; in the default full run, after `window-threads`, before `analyze`; `--stages alt` alone, `--dry-run` supported); RUNBOOK "Steps / Send back" and DOCKER_REQUESTS section D list `results/<id>/alt/alt_summary.md`. The A.24 stage `tests` runs the ALT tests once ALT is merged. The stage lands on branch `alt` together with the code it calls and reaches `main` with the merge (docs/MERGE_PLAN.md).
 
+**A.33 (30 Nov): Section 2 requests** `docs/SECTION2_REQUESTS_vi.md` (for the Section-2 member; read on main f551c18): (A, blocking) `ex2/src/main.cpp`: `choice` stays 0 with `fine|optimistic|both`, so the fine-grained list is never tested in `make test` / TSan and `both` runs only the optimistic list; tests 1-3 cannot fail the program (the exit code follows the last test, which always passes); `failures` is a plain int written from threads; deadlock test does not validate structure; two old checks lost (sentinel keys in a live list, keys 0 and 50). (B, benchmark) wrong "(+Backoff)" label (the list has no backoff), not built by Makefile / CMake, single run with no repetitions (spread is 10-20% on the Ryzen), fixed thread counts, no CSV / platform id, no validation of the list after a run, `high_resolution_clock`, truncated ops per thread, one mix only. After the CSV format is fixed the coordinator adds stage `ex2bench`, the analysis and the COMPLIANCE row. ALT merged into main (f551c18).
+
 ## B. Shared task list
 
 | # | Task | Blocked by | Status |
