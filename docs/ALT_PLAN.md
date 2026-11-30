@@ -1,5 +1,7 @@
 # ALT (landmark) heuristic — plan (28 Nov, decisions of the group the same day)
+# ALT (landmark) heuristic — plan (28 Nov, decisions of the group the same day)
 
+Status (29 Nov): **implemented and tested on the sandbox, on a separate branch (`alt`), not merged** (tests: consistency and admissibility on both objectives, k = 1/4/16, tables independent of the thread count, exact searches equal Dijkstra sequential and parallel including the windowed list, never more expansions than the base heuristic, relaxed mode, vector fronts equal the reference; two mutations of the tables / bound are caught; TSan clean; the default path is byte-identical to the code before ALT on every counter). Not measured on the real graph yet: `tools/alt_experiment.py` (TASKS A.30). Group decision of 21 Nov: ALT starts only after a clean submission candidate exists (tagged commit, tests green, PDF builds). Spec section 4 is optional.
 Status (29 Nov): **implemented and tested on the sandbox, on a separate branch (`alt`), not merged** (tests: consistency and admissibility on both objectives, k = 1/4/16, tables independent of the thread count, exact searches equal Dijkstra sequential and parallel including the windowed list, never more expansions than the base heuristic, relaxed mode, vector fronts equal the reference; two mutations of the tables / bound are caught; TSan clean; the default path is byte-identical to the code before ALT on every counter). Not measured on the real graph yet: `tools/alt_experiment.py` (TASKS A.30). Group decision of 21 Nov: ALT starts only after a clean submission candidate exists (tagged commit, tests green, PDF builds). Spec section 4 is optional.
 
 ## What ALT gives and why it fits this code
@@ -18,6 +20,12 @@ Pick K landmarks L. Precompute exact shortest distances to and from every landma
 5. Cost and caching (decided 28 Nov): **tables are computed at startup, not stored on disk** (64 Dijkstras, estimated a few seconds per process, outside the timed search; to be measured). No file is added to the snapshot folder. Fallback only if startup exceeds about 10 s or the driver's one-process-per-configuration design costs too much total time: an optional cache OUTSIDE the snapshot, header = graph hash + K + objective, git-ignored.
 6. `Heuristic` gets an optional `const Landmarks*`; `operator()` takes the max when present. The call cost must be measured: per-node work is tiny, so it shifts the sequential/parallel balance. Selected by `--heuristic base|alt` and `--landmarks K`; default stays `base`, so the frozen presets and all submitted numbers are untouched.
 7. Search driver unchanged otherwise.
+2. Selection: farthest-point heuristic (deterministic: start from the node nearest the centroid, then repeatedly take the node farthest from the chosen set by free-flow time); **K = 16 is the default, K = 8 is measured for comparison** (no wider sweep); integers only, so the result is identical on all platforms. The hash of the tables is printed in the run header.
+3. Memory and layout (decided 28 Nov): tables are **node-major** (the K values of a node are contiguous: 2 cache lines per node and direction), int32. K=16, 2 directions: about 25 MB per objective; a scalar run loads only the objective it uses, a vector run both (about 50 MB). Report it next to the memory table.
+4. **Per query only the 4 best landmarks are active** (chosen at source and target; still a valid lower bound), so one `h` call costs 8 reads, not 32.
+5. Cost and caching (decided 28 Nov): **tables are computed at startup, not stored on disk** (64 Dijkstras, estimated a few seconds per process, outside the timed search; to be measured). No file is added to the snapshot folder. Fallback only if startup exceeds about 10 s or the driver's one-process-per-configuration design costs too much total time: an optional cache OUTSIDE the snapshot, header = graph hash + K + objective, git-ignored.
+6. `Heuristic` gets an optional `const Landmarks*`; `operator()` takes the max when present. The call cost must be measured: per-node work is tiny, so it shifts the sequential/parallel balance. Selected by `--heuristic base|alt` and `--landmarks K`; default stays `base`, so the frozen presets and all submitted numbers are untouched.
+7. Search driver unchanged otherwise.
 
 ## Tests
 * Admissibility and consistency: random (v,w) edge samples, `h(v) <= c(v,w) + h(w)` on both objectives, and `h(v) <= golden` for sampled pairs.
@@ -25,6 +33,8 @@ Pick K landmarks L. Precompute exact shortest distances to and from every landma
 * Cross-platform determinism of landmark ids and tables (hash printed in the run header).
 * Mutation: break the reverse graph (use forward distances twice) and confirm the consistency test fails.
 
+## Experiments (decided 28 Nov: machine 1 first; the other two machines only if time allows, then ALT also goes into the S3 text)
+A separate stage `alt` of `tools/experiment.py` (not part of the common full run), so that extending to the other machines is one command.
 ## Experiments (decided 28 Nov: machine 1 first; the other two machines only if time allows, then ALT also goes into the S3 text)
 A separate stage `alt` of `tools/experiment.py` (not part of the common full run), so that extending to the other machines is one command.
 * Expansions and sequential time, base vs ALT, K in {8,16}, per bin (bin 0 shorter queries gain less).

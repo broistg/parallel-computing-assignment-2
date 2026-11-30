@@ -136,6 +136,8 @@ python3 tests/check_gaps.py results/diag_dist.csv
 
 **A.31 (30 Nov): merge plan** `docs/MERGE_PLAN.md`: ALT goes into `main` before the freeze (one tag) after a regression gate on branch `alt` (tests and TSan green, default path unchanged in every non-timing column, sequential time within the spread, `make_submission.py --verify`); the Section-2 benchmark is written in parallel on its own branch with disjoint files (the plan lists which files each lane may touch). Replaces the two-tag policy of 28 Nov. If the gate cannot pass by the freeze, ALT is dropped and section 2.4 says so.
 
+**A.32 (30 Nov): ALT in the per-machine runs.** `tools/experiment.py` has a stage `alt` (calls `tools/alt_experiment.py`; in the default full run, after `window-threads`, before `analyze`; `--stages alt` alone, `--dry-run` supported); RUNBOOK "Steps / Send back" and DOCKER_REQUESTS section D list `results/<id>/alt/alt_summary.md`. The A.24 stage `tests` runs the ALT tests once ALT is merged. The stage lands on branch `alt` together with the code it calls and reaches `main` with the merge (docs/MERGE_PLAN.md).
+
 ## B. Shared task list
 
 | # | Task | Blocked by | Status |

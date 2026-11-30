@@ -44,4 +44,4 @@ Gửi: thành viên đã chạy thí nghiệm bằng Docker (máy Windows i7-147
 
 ## D. Gửi lại sau lần chạy cuối
 
-`results/<id>/analysis/`, `report/generated/<id>/`, `results/platform_<id>.json`, `git describe` in ra, và giá trị Docker/WSL (memory, CPUs). Không gửi CSV thô trừ khi được hỏi.
+`results/<id>/analysis/`, `results/<id>/alt/alt_summary.md` (stage `alt` của lần chạy cuối; chạy trong container build lại từ tag, mất khoảng 10-15 phút, bảng landmark được tính lúc khởi động nên cần bộ nhớ như các stage vector), `report/generated/<id>/`, `results/platform_<id>.json`, `git describe` in ra, và giá trị Docker/WSL (memory, CPUs). Không gửi CSV thô trừ khi được hỏi.

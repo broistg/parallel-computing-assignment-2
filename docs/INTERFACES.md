@@ -58,3 +58,11 @@ The driver passes it with `--window-skip-empty` (window grids only; names get th
 
 ## Registered lists (26 Nov)
 `coarse_{ttas,ticket,std_mutex}`, `fine_{ttas,ticket,std_mutex}`, `opt_{ttas,std_mutex}` (OptimisticList: lock-free walk, lock pred and curr, validate; optional `add_batch` / `pop_batch` since 28 Nov, so `WindowedList` batches on it too; unlinked nodes are kept until the list is destroyed, so a list must not outlive many queries), `win_{coarse,fine,opt}_ttas` (WindowedList on top). `ex2/` holds the group's standalone Section-2 program (the same two algorithms, string payload, Strategy pattern); the A* code does not use it.
+
+## ALT landmark heuristic (branch `alt`, optional; docs/ALT_PLAN.md)
+* `bench` and `bench_pareto`: `--heuristic base|alt` (default `base`; the default path is byte-identical in output and in every counter to the code without ALT), `--landmarks K` (default 4), `--alt-active N` (landmarks used per query, default 4; the N with the best bound at the source).
+* With `--heuristic alt` the tables are built at startup (K forward and K reverse Dijkstras on the static free-flow time or length; `bench_pareto` builds both objectives), printed to stderr (K, build time, table hash, size), `config_id` gets the suffix `|alt|K|N`, and the result CSV gets five trailing columns: `heuristic,landmarks,alt_active,alt_build_ms,alt_hash` (hash of the tables; the same on every platform). Default runs have no extra columns.
+* `include/astar/landmarks.h`: `Landmarks::build(graph, time_objective, k, threads)`; node-major int32 table; `HeuristicConfig::alt_time / alt_dist` hold the pointers (the caller owns the tables).
+* Admissibility: the static free-flow time never exceeds the time-dependent cost (multiplier >= 1000 permille), so the bound is admissible and consistent; noise and inflation apply on top of the landmark bound (default) or of `max(great-circle bound, landmark bound)` with `--alt-with-base`.
+
+ALT options (branch alt): ALT uses the landmark bound alone (no great-circle bound) and K = 4 by default since 29 Nov; `--alt-with-base` restores max(great-circle, landmark) (config id suffix `|gc`); the landmark table is 64-byte aligned.

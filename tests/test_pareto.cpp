@@ -132,6 +132,28 @@ static void test_parallel(const Graph& graph, const SpeedProfile& profile, const
     }
 }
 
+
+// ALT landmarks on the vector search: exact fronts are unchanged (sequential and parallel), landmark bounds apply to both objectives.
+static void test_alt_pareto(const Graph& graph, const SpeedProfile& profile) {
+    Landmarks time_landmarks = Landmarks::build(graph, true, 8), dist_landmarks = Landmarks::build(graph, false, 8);
+    HeuristicConfig config;
+    config.alt_time = &time_landmarks;
+    config.alt_dist = &dist_landmarks;
+    ParetoWorkspace<NullLock> seq_workspace;
+    ThreadPool pool(4, {});
+    ParetoWorkspace<SpinLock> workspace;
+    for (const Problem& problem : make_queries(graph, profile, kQueries, config, 11)) {
+        Problem base = problem; base.heuristic_config = HeuristicConfig{};
+        std::vector<Point> ref = ref_pareto(base);
+        ParetoResult seq_result = seq_pareto_astar(problem, seq_workspace);
+        CHECK(well_formed(seq_result) && as_points(seq_result) == ref, "ALT seq front differs from reference s=%u d=%u", problem.source, problem.target);
+        for (int rep = 0; rep < 2; ++rep) {
+            ParetoResult result = par_pareto_astar<WindowedList<CoarseList<lock_ttas_pause>>>(problem, pool, workspace);
+            CHECK(well_formed(result) && as_points(result) == ref, "ALT par front differs from reference s=%u d=%u", problem.source, problem.target);
+        }
+    }
+}
+
 // The sorted-list open list costs O(list length) per insert, and vector search keeps very large open lists (one 25 km query on the
 // 48k-node graph: 356k labels, 0.35 s sequential but 18 s with the parallel sorted list at ANY thread count). The stress test therefore
 // only uses queries that the sequential search finishes with at most kStressMaxExpansions expansions.
@@ -186,6 +208,7 @@ int main(int argc, char** argv) {
     std::printf("graph: %u nodes, %u edges\n", graph.num_nodes, graph.num_edges);
     const int cores = int(std::max(2u, std::thread::hardware_concurrency()));
     stage("pareto sequential vs reference", [&] { test_sequential(graph, profile); });
+    stage("pareto ALT landmarks", [&] { test_alt_pareto(graph, profile); });
     stage("pareto par coarse_ttas", [&] { test_parallel<CoarseList<lock_ttas_pause>>(graph, profile, "coarse_ttas", 8); });
     stage("pareto par coarse_ticket (<=cores)", [&] { test_parallel<CoarseList<lock_ticket>>(graph, profile, "coarse_ticket", cores); });
     stage("pareto par coarse_std_mutex", [&] { test_parallel<CoarseList<std::mutex>>(graph, profile, "coarse_std_mutex", 8); });
