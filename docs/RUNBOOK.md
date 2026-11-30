@@ -13,13 +13,14 @@ failure is easy to locate. `<short-id>` examples: `ryzen-wsl2`, `m3-mac`, `win-n
 ```
 python3 tools/experiment.py --platform <id> --stages setup,tests,inspect,smoke
 ```
-* `tests` must end with `ALL TESTS PASSED`. On Linux/WSL2 also run `make test-tsan` once (about 45 s) and, once, `make test-tsan-stress` (several minutes).
+* `tests` must end with `ALL TESTS PASSED` (it includes the ALT landmark tests once ALT is merged). On Linux/WSL2 also run `make test-tsan` once (about 45 s) and, once, `make test-tsan-stress` (several minutes).
 * `inspect` writes `results/platform_<id>.json`: open it and check the core counts and the thread list (Apple M3: no pinning; performance cores first). Tell us if something is wrong; thread counts above the physical cores are oversubscribed.
 * `smoke` takes about a minute.
 ```
 python3 tools/experiment.py --platform <id> --dry-run
-python3 tools/experiment.py --platform <id> --stages main,fine,optimistic,vector,vector-plain,window-sweep,window-threads,analyze
+python3 tools/experiment.py --platform <id> --stages main,fine,optimistic,vector,vector-plain,window-sweep,window-threads,alt,analyze
 ```
+The `alt` stage (ALT landmark heuristic, about 10-15 minutes) writes `results/<id>/alt/` and `results/<id>/alt/alt_summary.md`; it is part of the default full run and can be rerun alone (`--stages alt`). It needs the binaries of the tagged commit (`setup` rebuilds them).
 The dry run prints the number of configurations per stage and a time estimate: send us those lines first (the full run takes hours; start it when the machine can stay idle). Each stage can be rerun alone and is resumable (finished configurations are skipped). An interrupted stage leaves `.partial` files that are never used.
 
 ## If something goes wrong
@@ -29,7 +30,7 @@ The dry run prints the number of configurations per stage and a time estimate: s
 * Compile error inside `lock.h`: send the first error line.
 
 ## Send back
-`results/<id>/analysis/` (tables, figures, `window_summary.md`), `report/generated/<id>/` (figures and tables for the report; written by the `analyze` stage, small), `results/platform_<id>.json`, and the text of any error. The raw CSVs are large: send them only if asked (zip `results/<id>/`).
+`results/<id>/analysis/` (tables, figures, `window_summary.md`), `results/<id>/alt/alt_summary.md` (ALT stage; every platform, final run), `report/generated/<id>/` (figures and tables for the report; written by the `analyze` stage, small), `results/platform_<id>.json`, and the text of any error. The raw CSVs are large: send them only if asked (zip `results/<id>/`).
 
 ## Final run (after the freeze; the coordinator says when)
 The numbers in the report must all come from ONE tagged commit and an empty results folder:

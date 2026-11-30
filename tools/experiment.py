@@ -33,7 +33,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 PY = sys.executable
-STAGES = ["setup", "tests", "inspect", "smoke", "main", "fine", "optimistic", "vector", "vector-plain", "window-sweep", "window-threads", "analyze"]
+STAGES = ["setup", "tests", "inspect", "smoke", "main", "fine", "optimistic", "vector", "vector-plain", "window-sweep", "window-threads", "alt", "analyze"]
 
 
 def run(cmd, what, allow_codes=(0,)):
@@ -128,6 +128,14 @@ def stage_window_threads(a):
             "--window-slacks", "64", "--window-skip-empty", "--skip-timeouts"], "thread curve, vector preset", a)
 
 
+def stage_alt(a):
+    """ALT landmark heuristic on this machine (docs/ALT_PLAN.md): writes results/<id>/alt/ and alt_summary.md (send that file)."""
+    cmd = [PY, os.path.join("tools", "alt_experiment.py"), "--platform", a.platform]
+    if a.dry_run:
+        cmd.append("--dry-run")
+    run(cmd, "ALT landmark heuristic (results/%s/alt/)" % a.platform)
+
+
 def stage_analyze(a):
     if a.dry_run:
         print("analyze: skipped in a dry run")
@@ -141,7 +149,7 @@ def stage_analyze(a):
 
 FUNCS = {"setup": stage_setup, "tests": stage_tests, "inspect": stage_inspect, "smoke": stage_smoke, "main": stage_main, "fine": stage_fine,
          "optimistic": stage_optimistic, "vector": stage_vector, "vector-plain": stage_vector_plain, "window-sweep": stage_window_sweep, "window-threads": stage_window_threads,
-         "analyze": stage_analyze}
+         "alt": stage_alt, "analyze": stage_analyze}
 
 
 def main():
