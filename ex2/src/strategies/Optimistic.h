@@ -13,6 +13,25 @@
 //  * remove() không còn delete node vừa gỡ: một luồng đang duyệt không khóa có thể đang đứng trên node đó (bản giáo trình dựa vào
 //    bộ gom rác). Các node đã gỡ được đưa vào danh sách retired và chỉ giải phóng ở destructor.
 
+class ExponentialBackoff {
+private:
+    int limit;
+    const int max_delay;
+
+public:
+    Backoff(int min_ns = 100, int max_ns = 10000)
+        : limit(min_ns), max_delay(max_ns) {}
+
+    void wait() {
+        static thread_local std::mt19937 rng(std::random_device{}());
+        int delay = std::uniform_int_distribution<int>(0, limit)(rng);
+
+        limit = std::min(max_delay, limit * 2);
+
+        std::this_thread::sleep_for(std::chrono::nanoseconds(delay));
+    }
+};
+
 class OptimisticdNode {
 public:
     int id;
@@ -70,6 +89,7 @@ public:
                 pred->next.store(new_node, std::memory_order_release);
                 return true;
             }
+            backoff.wait();
         }
     }
 
@@ -175,6 +195,8 @@ public:
     }
 
 private:
+    ExponentialBackoff backoff;
+
     std::atomic<OptimisticdNode*> retired;
 
     void retire(OptimisticdNode* n) {  // ngăn xếp chỉ thêm, giải phóng ở destructor
