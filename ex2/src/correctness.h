@@ -7,11 +7,14 @@
 // Thực hiện kiểm tra tính bất biến cấu trúc
 // Thực hiện kiểm tra tính Deadlock Freedom
 // Thực hiện kiểm tra 
+#pragma once
+
 #include "ConcurrentList.h"
 #include "strategies/FineGrained.h"
 #include "strategies/Optimistic.h"
 #include <atomic>
 #include <chrono>
+#include <cstdlib>
 #include <future>
 #include <iostream>
 #include <limits>
@@ -52,10 +55,10 @@ bool test_correctness_sequential(int mode) {
         }
     }
     CHECK(list->validateStructure(int(ref.size())), "danh sách liên kết đảm bảo tính bất biến");
-    CHECK(!list->remove(kKeyMin), "không được xóa Node tail");
-    CHECK(!list->remove(kKeyMax), "khong được xóa Node head");
-    CHECK(!list->add(kKeyMin, "somename"), "không được thêm Node id = tail");
-    CHECK(!list->add(kKeyMax, "somename"), "không được thêm Node id = head");
+    CHECK(!list->remove(kKeyMin), "không được xóa Node head");
+    CHECK(!list->remove(kKeyMax), "khong được xóa Node tail");
+    CHECK(!list->add(kKeyMin, "somename"), "không được thêm Node id = head");
+    CHECK(!list->add(kKeyMax, "somename"), "không được thêm Node id = tail");
     return (failures.load(std::memory_order_relaxed) - previous_failures > 0 ? false : true);
 }
 
@@ -105,7 +108,7 @@ bool test_correctness_disjoint(int mode) {
             CHECK(!list->contains(id), "Phần tử "<< id << " vẫn tồn tại sau khi xóa!");
         }
     }
-    CHECK(list->validateStructure(), "danh sách liên kết đảm bảo tính bất biến");
+    CHECK(list->validateStructure(0), "danh sách liên kết đảm bảo tính bất biến");
     return (failures.load(std::memory_order_relaxed) - previous_failures > 0 ? false : true);
 }
 
@@ -149,13 +152,18 @@ bool test_correctness_high_contention(int mode) {
     return (failures.load(std::memory_order_relaxed) - previous_failures > 0 ? false : true);
 }
 
+static std::atomic<bool> has_deadlocked_threads{false};
+
+// Kiểm tra Deadlock freedom
 bool test_correctness_deadlock(int mode) {
-    int previous_failures = failures.load(std::memory_order_relaxed);
-    auto list = make_list(mode);
+    std::shared_ptr<ConcurrentList> list = make_list(mode);
     list->add(5, "User_5");
 
-    // Thực hiện thêm xóa qua lại giữa 3 node liền kề 
-    auto task = std::async(std::launch::async, [&list]() {
+    std::promise<void> done_promise;
+    std::future<void> done_future = done_promise.get_future();
+
+    // Tách luồng điều phối bằng std::thread + detach() thay vì std::async
+    std::thread coordinator([list, p = std::move(done_promise)]() mutable {
         const int ITERS = 50000;
         std::thread t1([&]() {
             for (int i = 0; i < ITERS; ++i) { list->add(2, "User_2"); list->remove(2); }
@@ -171,16 +179,19 @@ bool test_correctness_deadlock(int mode) {
         });
 
         t1.join(); t2.join(); t3.join(); t4.join();
+        p.set_value();
     });
+    coordinator.detach();
 
-    if (task.wait_for(std::chrono::seconds(5)) != std::future_status::ready) {
-        std::cerr << "  [FAIL] Phat hien Deadlock hoac Livelock (qua thoi gian cho 5s)!\n";
-        std::abort();
+    if (done_future.wait_for(std::chrono::seconds(5)) != std::future_status::ready) {
+        failures.fetch_add(1, std::memory_order_relaxed);
+        has_deadlocked_threads.store(true, std::memory_order_relaxed);
+        return false;
     }
     return true;
 }
 
-void test_correctness() {
+bool test_correctness() {
     for (int mode = 1; mode <= 2; mode++) {
         int previous_failures = failures.load(std::memory_order_relaxed);
         std::cout << (mode == 1 ? "===Fine-grained Test Correctness===\n" : "===Optimistic Test Correctness===\n");
@@ -198,5 +209,14 @@ void test_correctness() {
             std::cout << (failures.load(std::memory_order_relaxed) - previous_failures == 0 ? "ALL OPTIMISTIC STRATEGY TEST PASSED\n" : "");
         }
     }
-    std::cout << (failures.load(std::memory_order_relaxed) == 0 ? "ALL EX2 CHECKS PASSED\n" : "EX2 CHECKS FAILED\n");
+    if (failures.load(std::memory_order_relaxed) == 0) {
+        std::cout << "ALL EX2 CHECKS PASSED\n";
+        return true;
+    }
+    std::cout << "EX2 CHECKS FAILED\n";
+    if (has_deadlocked_threads.load(std::memory_order_relaxed)) {
+        std::cout.flush();
+        std::_Exit(1);
+    }
+    return false;
 }

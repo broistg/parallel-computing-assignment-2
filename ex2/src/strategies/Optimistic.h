@@ -3,7 +3,9 @@
 #include <atomic>
 #include <iostream>
 #include <mutex>
+#include <random>
 #include <string>
+#include <thread>
 
 // Đồng bộ hóa lạc quan (Optimistic): duyệt list không khóa, khóa pred và curr, kiểm tra lại (validate: pred vẫn tới được từ head và
 // vẫn trỏ tới curr), nếu sai thì thử lại.
@@ -19,7 +21,7 @@ private:
     const int max_delay;
 
 public:
-    Backoff(int min_ns = 100, int max_ns = 10000)
+    ExponentialBackoff(int min_ns = 100, int max_ns = 10000)
         : limit(min_ns), max_delay(max_ns) {}
 
     void wait() {
