@@ -1,0 +1,46 @@
+{
+  "allowed_cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "cmake": [],
+  "compiler_g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cpu_model": "aarch64",
+  "governor": "unknown",
+  "kernel": "7.0.14-linuxkit",
+  "logical_cores": 8,
+  "lscpu_raw_cache": [],
+  "machine": "aarch64",
+  "max_threads_to_test": 8,
+  "os": "linux",
+  "peak_memory_method": "getrusage ru_maxrss (KB), one process per configuration",
+  "physical_cores": 8,
+  "pin_order_physical_first": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "pinning": "sched_setaffinity (pthread_setaffinity_np)",
+  "pinning_possible": true,
+  "platform_name": "dangnhh_mac",
+  "python": "3.12.3",
+  "ram_gb": 7.7,
+  "smt_threads_per_core": 1,
+  "suggested_thread_counts": [
+    1,
+    2,
+    4,
+    8
+  ]
+}

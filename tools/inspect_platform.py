@@ -51,6 +51,20 @@ def linux_info(info):
         info["physical_cores"] = int(cps.group(1)) * int(soc.group(1))
     elif pairs:
         info["physical_cores"] = len(pairs)
+    else:
+        # ARM VMs (e.g. Docker on Apple Silicon): lscpu reports "Core(s) per
+        # cluster" with no socket count, and /proc/cpuinfo has no physical/core
+        # ids, so neither branch above fires. Fall back to clusters, then to
+        # logical cores corrected for SMT.
+        cpc = re.search(r"Core\(s\) per cluster:\s*(\d+)", lscpu)
+        clu = re.search(r"Cluster\(s\):\s*(\d+)", lscpu)
+        if cpc and clu:
+            info["physical_cores"] = int(cpc.group(1)) * int(clu.group(1))
+        elif info.get("logical_cores"):
+            per_core = int(tpc.group(1)) if tpc and int(tpc.group(1)) else 1
+            info["physical_cores"] = info["logical_cores"] // per_core
+        if tpc:
+            info["smt_threads_per_core"] = int(tpc.group(1))
     info["lscpu_raw_cache"] = re.findall(r"(L[123]d?\s+cache:.*)", lscpu)
     mem = re.search(r"MemTotal:\s*(\d+) kB", open("/proc/meminfo").read())
     info["ram_gb"] = round(int(mem.group(1)) / 1048576, 1) if mem else None
