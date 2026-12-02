@@ -273,6 +273,48 @@ static void test_stress(const Graph& graph, const SpeedProfile& profile, const c
 }
 
 // Runs one test stage and prints how long it took (flushed, so a slow or stuck stage is visible while it runs).
+// Concurrent add_batch / pop_batch / add / remove on a small key range: what was added minus what was removed or popped must be exactly
+// what remains (sorted drain).
+template <class List>
+static void test_batch_concurrent() {
+    for (int round = 0; round < 3; ++round) {
+        List list;
+        const int threads = 6;
+        std::atomic<long> added{0}, taken{0};
+        std::vector<std::thread> pool;
+        for (int t = 0; t < threads; ++t) {
+            pool.emplace_back([&, t] {
+                std::mt19937 rng(1000u * round + t);
+                for (int it = 0; it < 4000; ++it) {
+                    int op = int(rng() % 4);
+                    if (op == 0) {
+                        std::vector<OpenItem> b;
+                        for (int i = 0, n = 1 + int(rng() % 8); i < n; ++i) b.push_back({int64_t(rng() % 200), uint32_t(t), 0});
+                        std::sort(b.begin(), b.end());
+                        b.erase(std::unique(b.begin(), b.end()), b.end());
+                        added += long(list.add_batch(b.data(), b.size()));
+                    } else if (op == 1) {
+                        OpenItem out[8];
+                        size_t got = list.pop_batch(out, 1 + rng() % 8);
+                        for (size_t i = 1; i < got; ++i) CHECK(out[i - 1] < out[i], "pop_batch not ascending");
+                        taken += long(got);
+                    } else if (op == 2) {
+                        added += list.add({int64_t(rng() % 200), uint32_t(t), 0}) ? 1 : 0;
+                    } else {
+                        OpenItem x{int64_t(rng() % 200), uint32_t(rng() % threads), 0};
+                        taken += list.remove(x) ? 1 : 0;
+                    }
+                }
+            });
+        }
+        for (auto& th : pool) th.join();
+        OpenItem x, prev{-1, 0, 0};
+        long left = 0;
+        while (list.pop_min(x)) { CHECK(prev < x || left == 0, "drain not ascending"); prev = x; ++left; }
+        CHECK(added.load() - taken.load() == left, "batch concurrent: added %ld - taken %ld != remaining %ld", added.load(), taken.load(), left);
+    }
+}
+
 // Optional batch operations of CoarseList against a std::set model (sequential), including duplicates and k larger than the size.
 template <class L>
 static void test_batch_ops() {
@@ -301,6 +343,81 @@ static void test_batch_ops() {
             }
         }
         CHECK(list.size_approx() == model.size(), "size after batch ops");
+    }
+}
+
+
+// ALT landmarks (include/astar/landmarks.h): the bound is admissible and consistent, the tables do not depend on the thread count,
+// exact searches with it still return the optimum (sequential and parallel), and it never expands more than the base heuristic.
+static void test_alt(const Graph& graph, const SpeedProfile& profile) {
+    std::mt19937_64 rng(77);
+    const int64_t deps[] = {3 * 3600000LL, 8 * 3600000LL, 17 * 3600000LL + 1800000};
+    SeqWorkspace seq_workspace;
+    ThreadPool pool(4, {});
+    ParWorkspace par_workspace, win_workspace;
+    for (int objective_index = 0; objective_index < 2; ++objective_index) {
+        const Objective obj = objective_index == 0 ? Objective::Time : Objective::Distance;
+        const std::vector<uint32_t>& weight = obj == Objective::Time ? graph.edge_free_flow_ms : graph.edge_length_dm;
+        for (int k : {1, 4, 16}) {
+            Landmarks one_thread = Landmarks::build(graph, obj == Objective::Time, k, 1);
+            Landmarks landmarks = Landmarks::build(graph, obj == Objective::Time, k, 3);
+            CHECK(one_thread.hash == landmarks.hash && one_thread.table == landmarks.table && one_thread.landmark_node == landmarks.landmark_node,
+                  "landmark tables depend on the thread count (k=%d)", k);
+            CHECK(reinterpret_cast<uintptr_t>(landmarks.table.data()) % 64 == 0, "landmark table not 64-byte aligned");
+            std::set<uint32_t> distinct(landmarks.landmark_node.begin(), landmarks.landmark_node.end());
+            CHECK(int(distinct.size()) == k, "landmarks not distinct (k=%d)", k);
+            for (int l = 0; l < k; ++l) CHECK(landmarks.row(landmarks.landmark_node[l])[2 * l] == 0 && landmarks.row(landmarks.landmark_node[l])[2 * l + 1] == 0, "d(L,L) != 0");
+            for (bool only : {false, true}) {
+            HeuristicConfig config;
+            (obj == Objective::Time ? config.alt_time : config.alt_dist) = &landmarks;
+            config.alt_active = 3;
+            config.alt_only = only;
+            // Consistency: h(u) <= static edge cost + h(w) for every sampled edge (the real cost is never below the static one), and h >= base.
+            for (int sample = 0; sample < 40; ++sample) {
+                uint32_t target = rng() % graph.num_nodes, source = rng() % graph.num_nodes;
+                Heuristic h_alt(graph, target, obj, config, source), h_base(graph, target, obj, HeuristicConfig{});
+                CHECK(h_alt(target, 0) == 0, "h(target) != 0");
+                for (int e = 0; e < 200; ++e) {
+                    uint32_t edge = rng() % graph.num_edges;
+                    uint32_t u = uint32_t(std::upper_bound(graph.first_edge.begin(), graph.first_edge.end(), edge) - graph.first_edge.begin()) - 1;
+                    uint32_t w = graph.edge_target[edge];
+                    CHECK(h_alt(u, 0) <= int64_t(weight[edge]) + h_alt(w, 0), "ALT h inconsistent k=%d obj=%d", k, objective_index);
+                    if (!only) CHECK(h_alt(u, 0) >= h_base(u, 0), "ALT h below base h");
+                }
+            }
+            // Exact searches: optimum preserved, never more expansions than the base heuristic (consistent h dominates).
+            uint64_t expansions_alt = 0, expansions_base = 0;
+            for (int q = 0; q < 12; ++q) {
+                uint32_t s = rng() % graph.num_nodes, d = rng() % graph.num_nodes;
+                Problem base{&graph, &profile, obj, s, d, deps[q % 3], HeuristicConfig{}};
+                Problem alt = base; alt.heuristic_config = config;
+                int64_t ref = ref_dijkstra(base);
+                SearchResult seq_result = seq_astar(alt, seq_workspace);
+                CHECK(seq_result.found && seq_result.reported_cost == ref && seq_result.checked_cost == ref, "ALT seq k=%d obj=%d q=%d ref=%lld got=%lld", k, objective_index, q,
+                      (long long)ref, (long long)seq_result.reported_cost);
+                expansions_alt += seq_result.counters.expansions;
+                expansions_base += seq_astar(base, seq_workspace).counters.expansions;
+                for (int rep = 0; rep < 2; ++rep) {
+                    SearchResult par_result = par_astar<CoarseList<lock_ttas_pause>>(alt, pool, par_workspace);
+                    CHECK(par_result.found && par_result.reported_cost == ref && par_result.checked_cost == ref, "ALT par k=%d obj=%d q=%d", k, objective_index, q);
+                    SearchResult win_result = par_astar<WindowedList<CoarseList<lock_ttas_pause>>>(alt, pool, win_workspace);
+                    CHECK(win_result.found && win_result.reported_cost == ref && win_result.checked_cost == ref, "ALT windowed k=%d obj=%d q=%d", k, objective_index, q);
+                }
+            }
+            if (!only) CHECK(expansions_alt <= expansions_base, "ALT expands more than the base heuristic: %llu vs %llu (k=%d obj=%d)", (unsigned long long)expansions_alt,
+                  (unsigned long long)expansions_base, k, objective_index);
+            // Relaxed mode on top of ALT: valid path, never cheaper than optimal.
+            HeuristicConfig noisy = config; noisy.noise_permille = 250; noisy.inflation_percent = 120;
+            for (int q = 0; q < 6; ++q) {
+                uint32_t s = rng() % graph.num_nodes, d = rng() % graph.num_nodes;
+                Problem problem{&graph, &profile, obj, s, d, deps[q % 3], noisy};
+                Problem exact = problem; exact.heuristic_config = HeuristicConfig{};
+                int64_t ref = ref_dijkstra(exact);
+                SearchResult result = seq_astar(problem, seq_workspace);
+                CHECK(result.found && result.checked_cost >= ref, "ALT relaxed q=%d", q);
+            }
+            }
+        }
     }
 }
 
@@ -340,8 +457,16 @@ int main(int argc, char** argv) {
     stage("search opt_ttas", [&] { test_search<OptimisticList<lock_ttas_pause>>(graph, profile, "opt_ttas"); });
     stage("search opt_std_mutex", [&] { test_search<OptimisticList<std::mutex>>(graph, profile, "opt_std_mutex"); });
     stage("search win_opt_ttas", [&] { test_search<WindowedList<OptimisticList<lock_ttas_pause>>>(graph, profile, "win_opt_ttas", 8); });
+    stage("ALT landmarks", [&] { test_alt(graph, profile); });
     stage("batch ops of CoarseList", [&] { test_batch_ops<CoarseList<lock_ttas_pause>>(); });
     stage("batch ops of FineList", [&] { test_batch_ops<FineList<lock_ttas_pause>>(); });
+    stage("batch ops of OptimisticList", [&] { test_batch_ops<OptimisticList<lock_ttas_pause>>(); });
+    stage("concurrent batch ops of OptimisticList", [&] { test_batch_concurrent<OptimisticList<lock_ttas_pause>>(); });
+    for (auto [divisor, batch] : std::vector<std::pair<int, int>>{{2, 4}, {16, 4}, {1024, 16}}) {
+        window_divisor().store(divisor); window_batch().store(batch);
+        std::string label = "search win_opt_ttas div=" + std::to_string(divisor) + " batch=" + std::to_string(batch);
+        stage(label.c_str(), [&] { test_search<WindowedList<OptimisticList<lock_ttas_pause>>>(graph, profile, "win_opt_ttas", 8); });
+    }
     for (auto [divisor, batch] : std::vector<std::pair<int, int>>{{2, 1}, {16, 4}, {1024, 16}}) {
         window_divisor().store(divisor); window_batch().store(batch);
         std::string label = "search win_fine_ttas div=" + std::to_string(divisor) + " batch=" + std::to_string(batch);

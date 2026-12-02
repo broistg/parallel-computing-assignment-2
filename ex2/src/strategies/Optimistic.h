@@ -3,7 +3,9 @@
 #include <atomic>
 #include <iostream>
 #include <mutex>
+#include <random>
 #include <string>
+#include <thread>
 
 // Đồng bộ hóa lạc quan (Optimistic): duyệt list không khóa, khóa pred và curr, kiểm tra lại (validate: pred vẫn tới được từ head và
 // vẫn trỏ tới curr), nếu sai thì thử lại.
@@ -12,6 +14,25 @@
 //  * `next` là std::atomic: lượt duyệt không khóa đọc nó trong khi luồng khác đang ghi (nếu không là data race, bị ThreadSanitizer báo).
 //  * remove() không còn delete node vừa gỡ: một luồng đang duyệt không khóa có thể đang đứng trên node đó (bản giáo trình dựa vào
 //    bộ gom rác). Các node đã gỡ được đưa vào danh sách retired và chỉ giải phóng ở destructor.
+
+class ExponentialBackoff {
+private:
+    int limit;
+    const int max_delay;
+
+public:
+    ExponentialBackoff(int min_ns = 100, int max_ns = 10000)
+        : limit(min_ns), max_delay(max_ns) {}
+
+    void wait() {
+        static thread_local std::mt19937 rng(std::random_device{}());
+        int delay = std::uniform_int_distribution<int>(0, limit)(rng);
+
+        limit = std::min(max_delay, limit * 2);
+
+        std::this_thread::sleep_for(std::chrono::nanoseconds(delay));
+    }
+};
 
 class OptimisticdNode {
 public:
@@ -53,9 +74,13 @@ public:
     bool add(int id, const std::string& name) override {
         if (id <= kKeyMin || id >= kKeyMax) return false;  // khóa lính canh được dành riêng, không cho thêm
         while (true) {
-            OptimisticdNode* pred;
-            OptimisticdNode* curr;
-            find(id, pred, curr);
+            OptimisticdNode* pred = head;
+            OptimisticdNode* curr = head->next.load(std::memory_order_acquire);
+            // duyệt qua list để tìm node
+            while (curr->id < id) {
+                pred = curr;
+                curr = curr->next.load(std::memory_order_acquire);
+            }
             std::unique_lock<std::mutex> pred_lock(pred->mutexlock);
             std::unique_lock<std::mutex> curr_lock(curr->mutexlock);
             if (validate(pred, curr)) {
@@ -66,15 +91,20 @@ public:
                 pred->next.store(new_node, std::memory_order_release);
                 return true;
             }
+            backoff.wait();
         }
     }
 
     bool remove(int id) override {
         if (id <= kKeyMin || id >= kKeyMax) return false;  // không bao giờ gỡ lính canh
         while (true) {
-            OptimisticdNode* pred;
-            OptimisticdNode* curr;
-            find(id, pred, curr);
+            OptimisticdNode* pred = head;
+            OptimisticdNode* curr = head->next.load(std::memory_order_acquire);
+            // duyệt qua list để tìm node
+            while (curr->id < id) {
+                pred = curr;
+                curr = curr->next.load(std::memory_order_acquire);
+            }
             std::unique_lock<std::mutex> pred_lock(pred->mutexlock);
             std::unique_lock<std::mutex> curr_lock(curr->mutexlock);
             if (validate(pred, curr)) {
@@ -91,9 +121,13 @@ public:
     bool contains(int id) override {
         if (id <= kKeyMin || id >= kKeyMax) return false;
         while (true) {
-            OptimisticdNode* pred;
-            OptimisticdNode* curr;
-            find(id, pred, curr);
+            OptimisticdNode* pred = head;
+            OptimisticdNode* curr = head->next.load(std::memory_order_acquire);
+            // duyệt qua list để tìm node
+            while (curr->id < id) {
+                pred = curr;
+                curr = curr->next.load(std::memory_order_acquire);
+            }
             std::unique_lock<std::mutex> pred_lock(pred->mutexlock);
             std::unique_lock<std::mutex> curr_lock(curr->mutexlock);
             if (validate(pred, curr)) {
@@ -163,16 +197,9 @@ public:
     }
 
 private:
-    std::atomic<OptimisticdNode*> retired;
+    ExponentialBackoff backoff;
 
-    void find(int id, OptimisticdNode*& pred, OptimisticdNode*& curr) {
-        pred = head;
-        curr = head->next.load(std::memory_order_acquire);
-        while (curr->id < id) {
-            pred = curr;
-            curr = curr->next.load(std::memory_order_acquire);
-        }
-    }
+    std::atomic<OptimisticdNode*> retired;
 
     void retire(OptimisticdNode* n) {  // ngăn xếp chỉ thêm, giải phóng ở destructor
         OptimisticdNode* top = retired.load(std::memory_order_relaxed);

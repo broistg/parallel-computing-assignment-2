@@ -14,11 +14,7 @@
 #include "astar/bench_util.h"
 #include "astar/registry.h"  // open lists (and, through it, the A1 lock family: copy the project's lock.h into include/)
 
-#if defined(_WIN32)
-#include <psapi.h>
-#else
 #include <sys/resource.h>
-#endif
 
 using namespace astar;
 
@@ -40,7 +36,7 @@ static const ListEntry kListRegistry[] = {ASTAR_OPEN_LISTS(ASTAR_REGISTER_LIST)}
 
 int main(int argc, char** argv) try {
     auto options = parse_command_line(argc, argv);
-    const auto kKnownOptions = {"snapshot", "profile", "queries", "golden", "algo", "list", "out", "platform", "threads", "reps", "smoke", "rho", "w", "seed", "latency", "list-profile", "diag", "window-div", "window-skip-empty", "window-slack", "batch", "cpus", "allow-unverified-golden", "version", "obj"};
+    const auto kKnownOptions = {"snapshot", "profile", "queries", "golden", "algo", "list", "out", "platform", "threads", "reps", "smoke", "rho", "w", "seed", "latency", "list-profile", "diag", "window-div", "window-skip-empty", "window-slack", "batch", "cpus", "allow-unverified-golden", "version", "obj", "heuristic", "landmarks", "alt-active", "alt-with-base"};
     if (options.count("version")) { print_version("bench", kKnownOptions); return 0; }
     require_known_options(options, kKnownOptions);
     auto option = [&](const char* key, const char* fallback) { return options.count(key) ? options[key] : std::string(fallback); };
@@ -73,6 +69,25 @@ int main(int argc, char** argv) try {
     profile.load(profile_path);
     Graph graph;
     graph.load(snapshot_dir, profile);
+    // Optional ALT landmark heuristic (landmarks.h); default "base" leaves every number and output byte unchanged.
+    const std::string heuristic_kind = option("heuristic", "base");
+    if (heuristic_kind != "base" && heuristic_kind != "alt") throw std::runtime_error("--heuristic must be base or alt");
+    Landmarks alt_landmarks;
+    std::string alt_tag, alt_columns;  // alt_tag extends config_id; alt_columns = extra CSV fields (alt runs only)
+    if (heuristic_kind == "alt") {
+        const int landmark_count = std::stoi(option("landmarks", "4"));
+        heuristic_config.alt_active = std::stoi(option("alt-active", "4"));
+        heuristic_config.alt_only = options.count("alt-with-base") == 0;
+        alt_landmarks = Landmarks::build(graph, objective == Objective::Time, landmark_count);
+        (objective == Objective::Time ? heuristic_config.alt_time : heuristic_config.alt_dist) = &alt_landmarks;
+        alt_tag = "|alt|" + std::to_string(landmark_count) + "|" + std::to_string(heuristic_config.alt_active) + (heuristic_config.alt_only ? "" : "|gc");
+        char buffer[160];
+        std::snprintf(buffer, sizeof buffer, ",alt,%d,%d,%.1f,%s", landmark_count, heuristic_config.alt_active, alt_landmarks.build_ms, to_hex16(alt_landmarks.hash).c_str());
+        alt_columns = buffer;
+        std::fprintf(stderr, "ALT: %d landmarks (%s), %d active per query, built in %.0f ms, table hash %s, %.1f MB\n", landmark_count,
+                     objective == Objective::Time ? "time" : "dist", heuristic_config.alt_active, alt_landmarks.build_ms,
+                     to_hex16(alt_landmarks.hash).c_str(), double(alt_landmarks.table.size() * 4) / 1048576.0);
+    }
     std::string queries_text = read_file(queries_path);
     std::vector<Query> queries;
     {
@@ -101,7 +116,7 @@ int main(int argc, char** argv) try {
         std::string key = "v1|" + std::to_string(graph.content_hash) + "|" + std::to_string(profile.content_hash) + "|" + queries_text + "|" +
                           (objective == Objective::Time ? "time" : "dist") + "|" + std::to_string(heuristic_config.noise_permille) + "|" +
                           std::to_string(heuristic_config.inflation_percent) + "|" + std::to_string(heuristic_config.noise_seed) + "|" +
-                          std::to_string(repetitions);
+                          std::to_string(repetitions) + alt_tag;
         config_id = to_hex16(fnv1a(key));
     }
     const ListEntry* list_entry = nullptr;
@@ -123,7 +138,7 @@ int main(int argc, char** argv) try {
             "schema_ver,config_id,platform,smoke,algo,list,lock,threads,pinned,obj,rho_permille,w_percent,query_id,bin,src,dst,dep_ms,"
             "rep,warmup,search_ns,init_ns,found,cost_reported,cost_checked,golden_cost,gap_ppm,path_ok,expansions,reopens,stale,pruned,"
             "inserts,relax_ok,cas_fail,idle_spins,list_adds,list_add_dups,list_pops,list_pop_empty,list_add_ns,list_add_samples,"
-            "list_pop_ns,list_pop_samples,peak_rss_kb\n");
+            "list_pop_ns,list_pop_samples,peak_rss_kb%s\n", heuristic_kind == "alt" ? ",heuristic,landmarks,alt_active,alt_build_ms,alt_hash" : "");
 
     for (int repetition = 0; repetition <= repetitions; ++repetition) {  // repetition 0 = warm-up
         for (const Query& query : queries) {
@@ -144,7 +159,7 @@ int main(int argc, char** argv) try {
                 append_list_diag(output_path + ".diag.csv", config_id, algorithm == "seq" ? "pq" : algorithm == "seqlist" ? "sorted_nolock" : list_entry->list_name, num_threads, query.id, query.distance_bin, repetition, (long long)result.search_ns, l);
             auto u = [](uint64_t value) { return static_cast<unsigned long long>(value); };
             std::fprintf(out, "1,%s,%s,%d,%s,%s,%s,%d,%d,%s,%d,%d,%d,%d,%u,%u,%lld,%d,%d,%lld,%lld,%d,%lld,%lld,%lld,%s,%d,"
-                              "%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%ld\n",
+                              "%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%ld%s\n",
                 config_id.c_str(), platform_name.c_str(), is_smoke_run, algorithm.c_str(),
                 algorithm == "seq" ? "pq" : algorithm == "seqlist" ? "sorted_nolock" : list_entry->list_name,
                 is_sequential ? "none" : list_entry->lock_name, num_threads,
@@ -154,7 +169,7 @@ int main(int argc, char** argv) try {
                 (long long)result.reported_cost, (long long)result.checked_cost, (long long)golden_cost,
                 has_gap ? std::to_string(gap_ppm).c_str() : "", path_ok ? 1 : 0, u(c.expansions), u(c.reopens), u(c.stale_skips),
                 u(c.pruned), u(c.inserts), u(c.improvements), u(c.cas_failures), u(c.idle_spins), u(l.adds), u(l.add_dups), u(l.pops),
-                u(l.pop_empty), u(l.add_ns), u(l.add_samples), u(l.pop_ns), u(l.pop_samples), peak_memory_kb());
+                u(l.pop_empty), u(l.add_ns), u(l.add_samples), u(l.pop_ns), u(l.pop_samples), peak_memory_kb(), alt_columns.c_str());
         }
     }
     std::fclose(out);

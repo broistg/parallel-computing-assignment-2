@@ -24,8 +24,6 @@
 #if defined(__linux__)
 #include <pthread.h>
 #include <sched.h>
-#elif defined(_WIN32)
-#include <windows.h>
 #endif
 
 namespace astar {
@@ -153,7 +151,7 @@ inline SearchResult seq_astar(const Problem& problem, SeqWorkspace& workspace) {
     workspace.cost_and_pred.assign(graph.num_nodes, pack_cost_and_pred(kInfiniteCost, 0));
     workspace.expanded_before.assign(graph.num_nodes, 0);
     auto search_start = Clock::now();
-    Heuristic heuristic(graph, problem.target, problem.objective, problem.heuristic_config);
+    Heuristic heuristic(graph, problem.target, problem.objective, problem.heuristic_config, problem.source);
     auto lowest_priority_first = [](const OpenItem& a, const OpenItem& b) { return b < a; };
     std::priority_queue<OpenItem, std::vector<OpenItem>, decltype(lowest_priority_first)> open_set(lowest_priority_first);
     std::vector<uint64_t>& state = workspace.cost_and_pred;
@@ -200,7 +198,7 @@ SearchResult seq_astar_list(const Problem& problem, SeqWorkspace& workspace) {
     workspace.cost_and_pred.assign(graph.num_nodes, pack_cost_and_pred(kInfiniteCost, 0));
     workspace.expanded_before.assign(graph.num_nodes, 0);
     auto search_start = Clock::now();
-    Heuristic heuristic(graph, problem.target, problem.objective, problem.heuristic_config);
+    Heuristic heuristic(graph, problem.target, problem.objective, problem.heuristic_config, problem.source);
     InstrumentedList<List> open_list;
     std::vector<uint64_t>& state = workspace.cost_and_pred;
     state[problem.source] = pack_cost_and_pred(0, problem.source);
@@ -244,9 +242,6 @@ inline bool pin_current_thread(int cpu) {
     CPU_ZERO(&set);
     CPU_SET(cpu, &set);
     return pthread_setaffinity_np(pthread_self(), sizeof(set), &set) == 0;
-#elif defined(_WIN32)
-    if (cpu < 0 || cpu >= 64) return false;
-    return SetThreadAffinityMask(GetCurrentThread(), DWORD_PTR(1) << cpu) != 0;
 #else
     (void)cpu;
     return false;  // macOS offers no hard pinning
@@ -338,7 +333,7 @@ SearchResult par_astar(const Problem& problem, ThreadPool& pool, ParWorkspace& w
     std::mutex flush_mutex;
     InstrumentedList<List> open_list;
     std::atomic<int64_t> pending_items{0};
-    Heuristic heuristic(graph, problem.target, problem.objective, problem.heuristic_config);
+    Heuristic heuristic(graph, problem.target, problem.objective, problem.heuristic_config, problem.source);
     auto& state = workspace.cost_and_pred;
     std::atomic<uint64_t>& target_word = state[problem.target];  // its cost is the incumbent
     state[problem.source].store(pack_cost_and_pred(0, problem.source), std::memory_order_relaxed);
