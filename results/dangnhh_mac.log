@@ -1948,3 +1948,108 @@ platform dangnhh_mac: 33 configurations x 1 pass(es), threads [1, 2, 4, 8], list
 [run1 16/33] par_fine_std_mutex_T1_pin_dist_rho0_w100_s1                    done         70.2s  elapsed 105.0 min 
 [run1 17/33] par_fine_ticket_T1_pin_time_rho0_w100_s1                       done        157.3s  elapsed 107.6 min 
 [run1 18/33] par_fine_ticket_T1_free_time_rho0_w100_s1                      done        155.4s  elapsed 110.2 min 
+[run1 19/33] par_fine_std_mutex_T4_pin_time_rho0_w100_s1                    done        476.6s  elapsed 118.1 min 
+[run1 20/33] par_fine_std_mutex_T2_pin_time_rho0_w100_s1                    done        473.7s  elapsed 126.0 min 
+[run1 21/33] par_fine_ticket_T2_pin_time_rho0_w100_s1                       done       6331.9s  elapsed 231.6 min 
+[run1 22/33] par_fine_std_mutex_T8_pin_time_rho0_w100_s1                    done       1244.1s  elapsed 252.3 min 
+[run1 23/33] par_fine_ttas_T8_pin_dist_rho0_w100_s1                         done        219.3s  elapsed 255.9 min 
+[run1 24/33] par_fine_ttas_T4_pin_time_rho0_w100_s1                         done        347.7s  elapsed 261.7 min 
+[run1 25/33] par_fine_ticket_T2_pin_dist_rho0_w100_s1                       done        252.9s  elapsed 266.0 min 
+[run1 26/33] par_fine_ticket_T4_free_time_rho0_w100_s1                      done        672.2s  elapsed 277.2 min 
+[run1 27/33] par_fine_ttas_T2_pin_dist_rho0_w100_s1                         done        207.8s  elapsed 280.6 min 
+[run1 28/33] par_fine_ticket_T2_free_time_rho0_w100_s1                      done        831.6s  elapsed 294.5 min 
+[run1 29/33] par_fine_std_mutex_T4_free_time_rho0_w100_s1                   done       1085.9s  elapsed 312.6 min 
+[run1 30/33] par_fine_ttas_T1_free_time_rho0_w100_s1                        done        146.5s  elapsed 315.0 min 
+[run1 31/33] par_fine_ttas_T2_free_time_rho0_w100_s1                        done        585.8s  elapsed 324.8 min 
+[run1 32/33] par_fine_ticket_T8_pin_dist_rho0_w100_s1                       done        655.7s  elapsed 335.7 min 
+[run1 33/33] par_fine_ttas_T8_free_time_rho0_w100_s1                        done        833.5s  elapsed 349.6 min 
+
+all configurations done, results in /work/results/dangnhh_mac
+
+==================== stage: optimistic ====================
+
+>>> optimistic lists, plain (scalar)
+    /usr/bin/python3 tools/run_experiments.py --platform dangnhh_mac --grid headline --lists coarse_ttas,opt_ttas,opt_std_mutex --threads phys --only opt_
+platform dangnhh_mac: 22 configurations x 1 pass(es), threads [1, 2, 4, 8], lists ['coarse_ttas', 'opt_ttas', 'opt_std_mutex']
+[run1 1/22] par_opt_std_mutex_T8_pin_dist_rho0_w100_s1                     done         79.6s  elapsed 1.3 min 
+[run1 2/22] par_opt_ttas_T8_pin_time_rho0_w100_s1                          done        141.3s  elapsed 3.7 min 
+[run1 3/22] par_opt_ttas_T8_pin_dist_rho0_w100_s1                          done         68.0s  elapsed 4.8 min 
+[run1 4/22] par_opt_std_mutex_T1_free_time_rho0_w100_s1                    done        246.7s  elapsed 8.9 min 
+[run1 5/22] par_opt_ttas_T2_pin_dist_rho0_w100_s1                          done         71.7s  elapsed 10.1 min 
+[run1 6/22] par_opt_std_mutex_T2_pin_dist_rho0_w100_s1                     done         77.0s  elapsed 11.4 min 
+[run1 7/22] par_opt_ttas_T1_pin_dist_rho0_w100_s1                          done        172.2s  elapsed 14.3 min 
+[run1 8/22] par_opt_ttas_T1_pin_time_rho0_w100_s1                          done        520.6s  elapsed 23.0 min 
+[run1 9/22] par_opt_std_mutex_T2_pin_time_rho0_w100_s1                     done        224.1s  elapsed 26.7 min 
+[run1 10/22] par_opt_ttas_T4_free_time_rho0_w100_s1                         done        182.6s  elapsed 29.7 min 
+[run1 11/22] par_opt_std_mutex_T4_pin_time_rho0_w100_s1                     done        140.6s  elapsed 32.1 min 
+[run1 12/22] par_opt_std_mutex_T1_pin_time_rho0_w100_s1                     done        252.9s  elapsed 36.3 min 
+[run1 13/22] par_opt_std_mutex_T8_pin_time_rho0_w100_s1                     done        172.3s  elapsed 39.2 min 
+[run1 14/22] par_opt_std_mutex_T1_pin_dist_rho0_w100_s1                     done         85.5s  elapsed 40.6 min 
+[run1 15/22] par_opt_ttas_T8_free_time_rho0_w100_s1                         done        167.2s  elapsed 43.4 min 
+[run1 16/22] par_opt_ttas_T4_pin_time_rho0_w100_s1                          done        156.3s  elapsed 46.0 min 
+[run1 17/22] par_opt_std_mutex_T4_free_time_rho0_w100_s1                    done        185.0s  elapsed 49.1 min 
+[run1 18/22] par_opt_std_mutex_T2_free_time_rho0_w100_s1                    done        209.3s  elapsed 52.6 min 
+[run1 19/22] par_opt_ttas_T1_free_time_rho0_w100_s1                         done        486.6s  elapsed 60.7 min 
+[run1 20/22] par_opt_ttas_T2_free_time_rho0_w100_s1                         done        249.0s  elapsed 64.8 min 
+[run1 21/22] par_opt_std_mutex_T8_free_time_rho0_w100_s1                    done        263.5s  elapsed 69.2 min 
+[run1 22/22] par_opt_ttas_T2_pin_time_rho0_w100_s1                          done        203.5s  elapsed 72.6 min 
+
+all configurations done, results in /work/results/dangnhh_mac
+
+>>> optimistic list, windowed thread curve, scalar preset
+    /usr/bin/python3 tools/run_experiments.py --platform dangnhh_mac --grid window --lists win_opt_ttas --window-divs 4096 --window-batches 8 --window-threads 1,2,4,8 --window-slacks off --window-skip-empty --skip-timeouts
+platform dangnhh_mac: 7 configurations x 1 pass(es), threads [1, 2, 4, 8], lists ['win_opt_ttas']
+[run1 1/7] par_coarse_ttas_T8_pin_time_rho0_w100_s1                       done        390.6s  elapsed 6.5 min 
+[run1 2/7] par_win_opt_ttas_T1_pin_wd4096_wb8_se_time_rho0_w100_s1        done         46.2s  elapsed 7.3 min 
+[run1 3/7] par_win_opt_ttas_T2_pin_wd4096_wb8_se_time_rho0_w100_s1        done         34.7s  elapsed 7.9 min 
+[run1 4/7] par_win_opt_ttas_T8_pin_wd4096_wb8_se_time_rho0_w100_s1        done         59.5s  elapsed 8.9 min 
+[run1 5/7] par_fine_ttas_T8_pin_time_rho0_w100_s1                         done        645.3s  elapsed 19.6 min 
+[run1 6/7] par_win_opt_ttas_T4_pin_wd4096_wb8_se_time_rho0_w100_s1        done         31.6s  elapsed 20.1 min 
+[run1 7/7] seq_time_rho0_w100_s1                                          done         18.8s  elapsed 20.4 min 
+
+all configurations done, results in /work/results/dangnhh_mac
+
+>>> optimistic list, windowed thread curve, vector preset
+    /usr/bin/python3 tools/run_experiments.py --platform dangnhh_mac --grid pareto-window --lists win_opt_ttas --window-divs 16384 --window-batches 12 --window-threads 1,2,4,8 --window-slacks 64 --window-skip-empty --skip-timeouts
+platform dangnhh_mac: 5 configurations x 1 pass(es), threads [1, 2, 4, 8], lists ['win_opt_ttas']
+[run1 1/5] pareto_par_win_opt_ttas_T1_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         69.3s  elapsed 1.2 min 
+[run1 2/5] pareto_par_win_opt_ttas_T2_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         42.8s  elapsed 1.9 min 
+[run1 3/5] pareto_par_win_opt_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         45.8s  elapsed 2.6 min 
+[run1 4/5] pareto_par_win_opt_ttas_T4_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         34.7s  elapsed 3.2 min 
+[run1 5/5] pareto_seq_vector_rho0_w100_s1                                 done         48.7s  elapsed 4.0 min 
+
+all configurations done, results in /work/results/dangnhh_mac
+
+==================== stage: vector ====================
+
+>>> vector study (windowed lists at the preset)
+    /usr/bin/python3 tools/run_experiments.py --platform dangnhh_mac --grid pareto --lists win_coarse_ttas,win_fine_ttas
+platform dangnhh_mac: 23 configurations x 1 pass(es), threads [1, 2, 4, 8], lists ['win_coarse_ttas', 'win_fine_ttas']
+[run1 1/23] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho250_w120_s2 done       1427.4s  elapsed 23.8 min 
+[run1 2/23] pareto_seq_vector_rho250_w100_s1                               done         45.7s  elapsed 24.6 min 
+[run1 3/23] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho250_w100_s1 done        178.3s  elapsed 27.5 min 
+[run1 4/23] pareto_seq_vector_rho0_w120_s1                                 done         31.2s  elapsed 28.0 min 
+[run1 5/23] pareto_par_win_fine_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         34.5s  elapsed 28.6 min 
+[run1 6/23] pareto_seq_vector_rho250_w120_s1                               done         34.9s  elapsed 29.2 min 
+[run1 7/23] pareto_seq_vector_rho500_w100_s1                               done         51.7s  elapsed 30.1 min 
+[run1 8/23] pareto_seq_vector_rho500_w100_s2                               done         83.6s  elapsed 31.5 min 
+[run1 9/23] pareto_par_win_coarse_ttas_T1_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         56.7s  elapsed 32.4 min 
+[run1 10/23] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho0_w150_s1 done         58.3s  elapsed 33.4 min 
+[run1 11/23] pareto_par_win_fine_ttas_T1_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         61.3s  elapsed 34.4 min 
+[run1 12/23] pareto_seq_vector_rho250_w120_s2                               done         40.0s  elapsed 35.1 min 
+[run1 13/23] pareto_seq_vector_rho250_w100_s2                               done         45.2s  elapsed 35.8 min 
+[run1 14/23] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho0_w120_s1 done         53.2s  elapsed 36.7 min 
+
+FULL_EXIT=137
+=== resume after FULL_EXIT=137 (vector 14/23) ===
+date: 2026-12-03T13:01:31+07:00
+ Container parallel_program_ex3-exp-run-ac6a2fcc4880 Creating 
+ Container parallel_program_ex3-exp-run-ac6a2fcc4880 Created 
+
+==================== stage: vector ====================
+
+>>> vector study (windowed lists at the preset)
+    /usr/bin/python3 tools/run_experiments.py --platform dangnhh_mac --grid pareto --lists win_coarse_ttas,win_fine_ttas
+platform dangnhh_mac: 23 configurations x 1 pass(es), threads [1, 2, 4, 8], lists ['win_coarse_ttas', 'win_fine_ttas']
+
+RESUME_EXIT=137

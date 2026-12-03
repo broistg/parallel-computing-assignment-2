@@ -1013,6 +1013,339 @@
    "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 1 --list fine_ticket --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_ticket_T1_free_time_rho0_w100_s1.csv",
    "threads": 1,
    "pinned": false
+  },
+  "par_fine_std_mutex_T4_pin_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 476.6,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 4 --list fine_std_mutex --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_std_mutex_T4_pin_time_rho0_w100_s1.csv --cpus 0,1,2,3",
+   "threads": 4,
+   "pinned": true
+  },
+  "par_fine_std_mutex_T2_pin_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 473.7,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 2 --list fine_std_mutex --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_std_mutex_T2_pin_time_rho0_w100_s1.csv --cpus 0,1",
+   "threads": 2,
+   "pinned": true
+  },
+  "par_fine_ticket_T2_pin_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 6331.9,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 2 --list fine_ticket --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_ticket_T2_pin_time_rho0_w100_s1.csv --cpus 0,1",
+   "threads": 2,
+   "pinned": true
+  },
+  "par_fine_std_mutex_T8_pin_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 1244.1,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 8 --list fine_std_mutex --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_std_mutex_T8_pin_time_rho0_w100_s1.csv --cpus 0,1,2,3,4,5,6,7",
+   "threads": 8,
+   "pinned": true
+  },
+  "par_fine_ttas_T8_pin_dist_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 219.3,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_dist.csv --algo par --threads 8 --list fine_ttas --obj dist --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_ttas_T8_pin_dist_rho0_w100_s1.csv --cpus 0,1,2,3,4,5,6,7",
+   "threads": 8,
+   "pinned": true
+  },
+  "par_fine_ttas_T4_pin_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 347.7,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 4 --list fine_ttas --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_ttas_T4_pin_time_rho0_w100_s1.csv --cpus 0,1,2,3",
+   "threads": 4,
+   "pinned": true
+  },
+  "par_fine_ticket_T2_pin_dist_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 252.9,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_dist.csv --algo par --threads 2 --list fine_ticket --obj dist --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_ticket_T2_pin_dist_rho0_w100_s1.csv --cpus 0,1",
+   "threads": 2,
+   "pinned": true
+  },
+  "par_fine_ticket_T4_free_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 672.2,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 4 --list fine_ticket --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_ticket_T4_free_time_rho0_w100_s1.csv",
+   "threads": 4,
+   "pinned": false
+  },
+  "par_fine_ttas_T2_pin_dist_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 207.8,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_dist.csv --algo par --threads 2 --list fine_ttas --obj dist --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_ttas_T2_pin_dist_rho0_w100_s1.csv --cpus 0,1",
+   "threads": 2,
+   "pinned": true
+  },
+  "par_fine_ticket_T2_free_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 831.6,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 2 --list fine_ticket --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_ticket_T2_free_time_rho0_w100_s1.csv",
+   "threads": 2,
+   "pinned": false
+  },
+  "par_fine_std_mutex_T4_free_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 1085.9,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 4 --list fine_std_mutex --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_std_mutex_T4_free_time_rho0_w100_s1.csv",
+   "threads": 4,
+   "pinned": false
+  },
+  "par_fine_ttas_T1_free_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 146.5,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 1 --list fine_ttas --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_ttas_T1_free_time_rho0_w100_s1.csv",
+   "threads": 1,
+   "pinned": false
+  },
+  "par_fine_ttas_T2_free_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 585.8,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 2 --list fine_ttas --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_ttas_T2_free_time_rho0_w100_s1.csv",
+   "threads": 2,
+   "pinned": false
+  },
+  "par_fine_ticket_T8_pin_dist_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 655.7,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_dist.csv --algo par --threads 8 --list fine_ticket --obj dist --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_ticket_T8_pin_dist_rho0_w100_s1.csv --cpus 0,1,2,3,4,5,6,7",
+   "threads": 8,
+   "pinned": true
+  },
+  "par_fine_ttas_T8_free_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 833.5,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 8 --list fine_ttas --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_fine_ttas_T8_free_time_rho0_w100_s1.csv",
+   "threads": 8,
+   "pinned": false
+  },
+  "par_opt_std_mutex_T8_pin_dist_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 79.6,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_dist.csv --algo par --threads 8 --list opt_std_mutex --obj dist --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_std_mutex_T8_pin_dist_rho0_w100_s1.csv --cpus 0,1,2,3,4,5,6,7",
+   "threads": 8,
+   "pinned": true
+  },
+  "par_opt_ttas_T8_pin_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 141.3,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 8 --list opt_ttas --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_ttas_T8_pin_time_rho0_w100_s1.csv --cpus 0,1,2,3,4,5,6,7",
+   "threads": 8,
+   "pinned": true
+  },
+  "par_opt_ttas_T8_pin_dist_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 68.0,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_dist.csv --algo par --threads 8 --list opt_ttas --obj dist --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_ttas_T8_pin_dist_rho0_w100_s1.csv --cpus 0,1,2,3,4,5,6,7",
+   "threads": 8,
+   "pinned": true
+  },
+  "par_opt_std_mutex_T1_free_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 246.7,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 1 --list opt_std_mutex --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_std_mutex_T1_free_time_rho0_w100_s1.csv",
+   "threads": 1,
+   "pinned": false
+  },
+  "par_opt_ttas_T2_pin_dist_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 71.7,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_dist.csv --algo par --threads 2 --list opt_ttas --obj dist --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_ttas_T2_pin_dist_rho0_w100_s1.csv --cpus 0,1",
+   "threads": 2,
+   "pinned": true
+  },
+  "par_opt_std_mutex_T2_pin_dist_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 77.0,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_dist.csv --algo par --threads 2 --list opt_std_mutex --obj dist --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_std_mutex_T2_pin_dist_rho0_w100_s1.csv --cpus 0,1",
+   "threads": 2,
+   "pinned": true
+  },
+  "par_opt_ttas_T1_pin_dist_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 172.2,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_dist.csv --algo par --threads 1 --list opt_ttas --obj dist --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_ttas_T1_pin_dist_rho0_w100_s1.csv --cpus 0",
+   "threads": 1,
+   "pinned": true
+  },
+  "par_opt_ttas_T1_pin_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 520.6,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 1 --list opt_ttas --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_ttas_T1_pin_time_rho0_w100_s1.csv --cpus 0",
+   "threads": 1,
+   "pinned": true
+  },
+  "par_opt_std_mutex_T2_pin_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 224.1,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 2 --list opt_std_mutex --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_std_mutex_T2_pin_time_rho0_w100_s1.csv --cpus 0,1",
+   "threads": 2,
+   "pinned": true
+  },
+  "par_opt_ttas_T4_free_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 182.6,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 4 --list opt_ttas --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_ttas_T4_free_time_rho0_w100_s1.csv",
+   "threads": 4,
+   "pinned": false
+  },
+  "par_opt_std_mutex_T4_pin_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 140.6,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 4 --list opt_std_mutex --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_std_mutex_T4_pin_time_rho0_w100_s1.csv --cpus 0,1,2,3",
+   "threads": 4,
+   "pinned": true
+  },
+  "par_opt_std_mutex_T1_pin_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 252.9,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 1 --list opt_std_mutex --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_std_mutex_T1_pin_time_rho0_w100_s1.csv --cpus 0",
+   "threads": 1,
+   "pinned": true
+  },
+  "par_opt_std_mutex_T8_pin_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 172.3,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 8 --list opt_std_mutex --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_std_mutex_T8_pin_time_rho0_w100_s1.csv --cpus 0,1,2,3,4,5,6,7",
+   "threads": 8,
+   "pinned": true
+  },
+  "par_opt_std_mutex_T1_pin_dist_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 85.5,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_dist.csv --algo par --threads 1 --list opt_std_mutex --obj dist --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_std_mutex_T1_pin_dist_rho0_w100_s1.csv --cpus 0",
+   "threads": 1,
+   "pinned": true
+  },
+  "par_opt_ttas_T8_free_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 167.2,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 8 --list opt_ttas --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_ttas_T8_free_time_rho0_w100_s1.csv",
+   "threads": 8,
+   "pinned": false
+  },
+  "par_opt_ttas_T4_pin_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 156.3,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 4 --list opt_ttas --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_ttas_T4_pin_time_rho0_w100_s1.csv --cpus 0,1,2,3",
+   "threads": 4,
+   "pinned": true
+  },
+  "par_opt_std_mutex_T4_free_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 185.0,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 4 --list opt_std_mutex --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_std_mutex_T4_free_time_rho0_w100_s1.csv",
+   "threads": 4,
+   "pinned": false
+  },
+  "par_opt_std_mutex_T2_free_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 209.3,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 2 --list opt_std_mutex --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_std_mutex_T2_free_time_rho0_w100_s1.csv",
+   "threads": 2,
+   "pinned": false
+  },
+  "par_opt_ttas_T1_free_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 486.6,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 1 --list opt_ttas --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_ttas_T1_free_time_rho0_w100_s1.csv",
+   "threads": 1,
+   "pinned": false
+  },
+  "par_opt_ttas_T2_free_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 249.0,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 2 --list opt_ttas --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_ttas_T2_free_time_rho0_w100_s1.csv",
+   "threads": 2,
+   "pinned": false
+  },
+  "par_opt_std_mutex_T8_free_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 263.5,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 8 --list opt_std_mutex --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_std_mutex_T8_free_time_rho0_w100_s1.csv",
+   "threads": 8,
+   "pinned": false
+  },
+  "par_opt_ttas_T2_pin_time_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 203.5,
+   "rows": 4500,
+   "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 2 --list opt_ttas --obj time --rho 0 --w 100 --seed 1 --reps 10 --platform dangnhh_mac --out /work/results/dangnhh_mac/run1/par_opt_ttas_T2_pin_time_rho0_w100_s1.csv --cpus 0,1",
+   "threads": 2,
+   "pinned": true
   }
  },
  "binary": "bench build Dec  2 2026 16:49:55",
