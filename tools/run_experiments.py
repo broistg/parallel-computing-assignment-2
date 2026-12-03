@@ -213,14 +213,42 @@ def estimate_hours(cfgs, platform_name, queries_path, reps, pilot_path):
     return total_s / 3600.0
 
 
+def _commit_from_describe(describe):
+    """Hash embedded in `git describe --always --dirty --tags`, when there is one.
+
+    A bare hash (`2da152a` or `2da152a-dirty`) is the commit. A tag with distance
+    looks like `v1-3-g2da152a`. A tag sitting on HEAD has no hash in the string.
+    """
+    text = describe[:-len("-dirty")] if describe.endswith("-dirty") else describe
+    if "-g" in text:
+        tail = text.rsplit("-g", 1)[-1]
+        if tail and all(c in "0123456789abcdef" for c in tail):
+            return tail
+    if text and all(c in "0123456789abcdef" for c in text):
+        return text
+    return ""
+
+
 def git_state():
     def out(*cmd):
         try:
-            return subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT).stdout.strip()
+            proc = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
         except OSError:
             return ""
-    return {"commit": out("git", "rev-parse", "HEAD"), "describe": out("git", "describe", "--always", "--dirty", "--tags"),
-            "dirty": bool(out("git", "status", "--porcelain"))}
+        return proc.stdout.strip() if proc.returncode == 0 else ""
+
+    commit = out("git", "rev-parse", "HEAD")
+    describe = out("git", "describe", "--always", "--dirty", "--tags")
+    dirty = bool(out("git", "status", "--porcelain"))
+    # The image has no .git (.dockerignore). The build passes GIT_DESCRIBE instead.
+    baked = os.environ.get("GIT_DESCRIBE", "").strip()
+    if baked and baked != "unknown" and not describe:
+        describe = baked
+        if not commit:
+            commit = _commit_from_describe(baked)
+        if baked.endswith("-dirty"):
+            dirty = True
+    return {"commit": commit, "describe": describe, "dirty": dirty}
 
 
 def command_for(c, a, platform, csv_path):
@@ -377,10 +405,14 @@ def main():
         run_dir = os.path.join(a.out, a.platform, {"smoke": "smoke", "pareto-smoke": "pareto_smoke", "window": "window", "pareto-window": "pareto_window", "pareto-plain": "pareto_plain"}.get(a.grid, ("pareto_run%d" if vector_grid else "run%d") % k))
         os.makedirs(run_dir, exist_ok=True)
         man_path = os.path.join(run_dir, "manifest.json")
-        manifest = json.load(open(man_path)) if os.path.exists(man_path) else {"git": git_state(), "platform": a.platform, "configs": {}}
+        state = git_state()
+        manifest = json.load(open(man_path)) if os.path.exists(man_path) else {"git": state, "platform": a.platform, "configs": {}}
         manifest["binary"] = binary_stamp  # build time of the binary used for this invocation
         manifest["presets"] = PRESETS
-        manifest["git_now"] = git_state()  # a resumed run on another commit shows up here
+        manifest["git_now"] = state  # a resumed run on another commit shows up here
+        recorded = manifest.get("git") or {}
+        if not recorded.get("commit") and not recorded.get("describe"):
+            manifest["git"] = state  # an earlier image had no .git, so the field was left blank
         order = list(cfgs)
         random.Random(a.shuffle_seed + k).shuffle(order)
         t_start = time.time()
@@ -418,6 +450,7 @@ def main():
                 failures.append((k, c.name, status, note))
             print("[run%d %d/%d] %-62s %-9s %7.1fs  elapsed %.1f min %s" % (
                 k, n, len(order), c.name, status, wall, (time.time() - t_start) / 60, note))
+        json.dump(manifest, open(man_path, "w"), indent=1)
     if failures:
         print("\nPROBLEMS:")
         for k, name, status, note in failures:
