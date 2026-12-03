@@ -20,6 +20,8 @@ Stages (each one is resumable; run the same command again after an interruption)
   vector-plain  plain lists on the short vector bins (timeouts are recorded)                -> results/<id>/pareto_plain
   window-sweep  windowed-list parameter sweep (divisor x batch) at 1 and physical-core threads, scalar and vector
   window-threads thread-scaling curve of the preset settings, scalar and vector
+  alt           ALT landmark heuristic (tools/alt_experiment.py)                            -> results/<id>/alt
+  ex2bench      Section-2 list benchmark (build/ex2_list bench: fine-grained vs optimistic list, 9 scenarios, 1 warm-up + 10 reps) -> results/<id>/ex2/ex2_bench.csv
   analyze       tables and figures                                                         -> results/<id>/analysis
 The windowed-list settings of every stage come from config/presets.json (see docs/REPORT.md, decision 31).
 Exit code 2 from a stage = a result differed from the golden file: the script stops and prints the stage.
@@ -33,7 +35,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 PY = sys.executable
-STAGES = ["setup", "tests", "inspect", "smoke", "main", "fine", "optimistic", "vector", "vector-plain", "window-sweep", "window-threads", "alt", "analyze"]
+STAGES = ["setup", "tests", "inspect", "smoke", "main", "fine", "optimistic", "vector", "vector-plain", "window-sweep", "window-threads", "alt", "ex2bench", "analyze"]
 
 
 def run(cmd, what, allow_codes=(0,)):
@@ -142,6 +144,27 @@ def stage_alt(a):
     run(cmd, "ALT landmark heuristic (results/%s/alt/)" % a.platform)
 
 
+def stage_ex2bench(a):
+    """Section-2 list benchmark (ex2/): one CSV per platform; the thread counts of the scaling scenarios come from platform_<id>.json.
+    Resumable at stage level: an existing results/<id>/ex2/ex2_bench.csv is kept (delete it to rerun)."""
+    exe = os.path.join(ROOT, "build", "ex2_list")
+    threads = a.threads or ",".join(str(t) for t in platform_info(a)["suggested_thread_counts"])
+    out_dir = os.path.join(ROOT, "results", a.platform, "ex2")
+    out = os.path.join(out_dir, "ex2_bench.csv")
+    cmd = [exe, "bench", "--platform", a.platform, "--out", out + ".partial", "--threads", threads, "--reps", str(a.reps or 10)]
+    if a.dry_run:
+        print("\n>>> Section-2 list benchmark (dry run)\n    %s" % " ".join(cmd))
+        return
+    if os.path.exists(out):
+        print("\n>>> ex2bench: %s exists, skipped (delete it to rerun)" % out)
+        return
+    if not os.path.exists(exe):
+        sys.exit("build/ex2_list is missing: run the 'setup' stage first")
+    os.makedirs(out_dir, exist_ok=True)
+    run(cmd, "Section-2 list benchmark (results/%s/ex2/ex2_bench.csv)" % a.platform)
+    os.replace(out + ".partial", out)
+
+
 def stage_analyze(a):
     if a.dry_run:
         print("analyze: skipped in a dry run")
@@ -155,7 +178,7 @@ def stage_analyze(a):
 
 FUNCS = {"setup": stage_setup, "tests": stage_tests, "inspect": stage_inspect, "smoke": stage_smoke, "main": stage_main, "fine": stage_fine,
          "optimistic": stage_optimistic, "vector": stage_vector, "vector-plain": stage_vector_plain, "window-sweep": stage_window_sweep, "window-threads": stage_window_threads,
-         "alt": stage_alt, "analyze": stage_analyze}
+         "alt": stage_alt, "ex2bench": stage_ex2bench, "analyze": stage_analyze}
 
 
 def main():
