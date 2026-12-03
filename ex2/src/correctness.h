@@ -188,11 +188,16 @@ bool test_correctness_deadlock(int mode) {
         has_deadlocked_threads.store(true, std::memory_order_relaxed);
         return false;
     }
-    return true;
+    // Không treo: danh sách phải còn nguyên vẹn (chỉ còn phần tử 5; các luồng đã kết thúc nên được phép duyệt không khóa).
+    int before = failures.load(std::memory_order_relaxed);
+    CHECK(list->validateStructure(1), "cấu trúc sau test deadlock (còn đúng 1 phần tử)");
+    return failures.load(std::memory_order_relaxed) == before;
 }
 
-bool test_correctness() {
+// only = 0: cả hai list; 1: chỉ fine-grained; 2: chỉ optimistic
+bool test_correctness(int only = 0) {
     for (int mode = 1; mode <= 2; mode++) {
+        if (only != 0 && only != mode) continue;
         int previous_failures = failures.load(std::memory_order_relaxed);
         std::cout << (mode == 1 ? "===Fine-grained Test Correctness===\n" : "===Optimistic Test Correctness===\n");
         std::cout << (test_correctness_sequential(mode) ? "[PASS]" : "[FAIL]");

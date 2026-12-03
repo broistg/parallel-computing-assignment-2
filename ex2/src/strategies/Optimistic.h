@@ -1,5 +1,6 @@
 #pragma once
 #include "../IListStrategy.h"
+#include <algorithm>
 #include <atomic>
 #include <iostream>
 #include <mutex>
@@ -15,22 +16,34 @@
 //  * remove() không còn delete node vừa gỡ: một luồng đang duyệt không khóa có thể đang đứng trên node đó (bản giáo trình dựa vào
 //    bộ gom rác). Các node đã gỡ được đưa vào danh sách retired và chỉ giải phóng ở destructor.
 
+// Backoff mũ ngẫu nhiên khi validate thất bại. MỖI LẦN GỌI add/remove/contains TỰ TẠO MỘT ĐỐI TƯỢNG (biến cục bộ): không dùng chung
+// giữa các luồng, nên không có data race trên `limit`, và nó bắt đầu lại từ giá trị nhỏ ở mỗi thao tác. Chờ bằng quay (spin) vài chục đến
+// vài nghìn lệnh pause, KHÔNG dùng sleep_for: ngủ vài trăm ns thực tế mất khoảng 50 us (độ phân giải bộ định giờ), lớn hơn cả một thao tác.
+// Luôn được gọi SAU KHI đã nhả khóa pred và curr, để không giữ khóa trong lúc chờ.
 class ExponentialBackoff {
 private:
     int limit;
-    const int max_delay;
+    const int max_spins;
+
+    static inline void cpu_relax() {
+#if defined(__x86_64__) || defined(__i386__)
+        __builtin_ia32_pause();
+#elif defined(__aarch64__)
+        asm volatile("yield" ::: "memory");
+#else
+        std::this_thread::yield();
+#endif
+    }
 
 public:
-    ExponentialBackoff(int min_ns = 100, int max_ns = 10000)
-        : limit(min_ns), max_delay(max_ns) {}
+    explicit ExponentialBackoff(int min_spins = 16, int max_spins = 4096)
+        : limit(min_spins), max_spins(max_spins) {}
 
     void wait() {
-        static thread_local std::mt19937 rng(std::random_device{}());
-        int delay = std::uniform_int_distribution<int>(0, limit)(rng);
-
-        limit = std::min(max_delay, limit * 2);
-
-        std::this_thread::sleep_for(std::chrono::nanoseconds(delay));
+        static thread_local std::minstd_rand rng(std::random_device{}());
+        int spins = std::uniform_int_distribution<int>(0, limit)(rng);
+        limit = std::min(max_spins, limit * 2);
+        for (int i = 0; i < spins; ++i) cpu_relax();
     }
 };
 
@@ -73,6 +86,7 @@ public:
 
     bool add(int id, const std::string& name) override {
         if (id <= kKeyMin || id >= kKeyMax) return false;  // khóa lính canh được dành riêng, không cho thêm
+        ExponentialBackoff backoff;
         while (true) {
             OptimisticdNode* pred = head;
             OptimisticdNode* curr = head->next.load(std::memory_order_acquire);
@@ -81,6 +95,7 @@ public:
                 pred = curr;
                 curr = curr->next.load(std::memory_order_acquire);
             }
+            {   // khối khóa: pred và curr được nhả trước khi backoff
             std::unique_lock<std::mutex> pred_lock(pred->mutexlock);
             std::unique_lock<std::mutex> curr_lock(curr->mutexlock);
             if (validate(pred, curr)) {
@@ -91,12 +106,14 @@ public:
                 pred->next.store(new_node, std::memory_order_release);
                 return true;
             }
+            }
             backoff.wait();
         }
     }
 
     bool remove(int id) override {
         if (id <= kKeyMin || id >= kKeyMax) return false;  // không bao giờ gỡ lính canh
+        ExponentialBackoff backoff;
         while (true) {
             OptimisticdNode* pred = head;
             OptimisticdNode* curr = head->next.load(std::memory_order_acquire);
@@ -105,6 +122,7 @@ public:
                 pred = curr;
                 curr = curr->next.load(std::memory_order_acquire);
             }
+            {   // khối khóa: pred và curr được nhả trước khi backoff
             std::unique_lock<std::mutex> pred_lock(pred->mutexlock);
             std::unique_lock<std::mutex> curr_lock(curr->mutexlock);
             if (validate(pred, curr)) {
@@ -115,11 +133,14 @@ public:
                 }
                 return false;
             }
+            }
+            backoff.wait();
         }
     }
 
     bool contains(int id) override {
         if (id <= kKeyMin || id >= kKeyMax) return false;
+        ExponentialBackoff backoff;
         while (true) {
             OptimisticdNode* pred = head;
             OptimisticdNode* curr = head->next.load(std::memory_order_acquire);
@@ -128,11 +149,14 @@ public:
                 pred = curr;
                 curr = curr->next.load(std::memory_order_acquire);
             }
+            {   // khối khóa: pred và curr được nhả trước khi backoff
             std::unique_lock<std::mutex> pred_lock(pred->mutexlock);
             std::unique_lock<std::mutex> curr_lock(curr->mutexlock);
             if (validate(pred, curr)) {
                 return curr->id == id;
             }
+            }
+            backoff.wait();
         }
     }
 
@@ -197,8 +221,6 @@ public:
     }
 
 private:
-    ExponentialBackoff backoff;
-
     std::atomic<OptimisticdNode*> retired;
 
     void retire(OptimisticdNode* n) {  // ngăn xếp chỉ thêm, giải phóng ở destructor
