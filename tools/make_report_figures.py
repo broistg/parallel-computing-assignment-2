@@ -330,6 +330,71 @@ def insert_profile(base, out):
         plt.close(fig); print("skip: no list-profile files")
 
 
+def quant(values, q):
+    v = sorted(values)
+    pos = q * (len(v) - 1)
+    lo = int(pos)
+    hi = min(len(v) - 1, lo + 1)
+    return v[lo] + (v[hi] - v[lo]) * (pos - lo)
+
+
+def ex2_bench(base, out):
+    """Section 2: fine-grained vs optimistic list (ex2/, `ex2_list bench`). Median and quartiles over the measured repetitions."""
+    rows = read_csv(os.path.join(base, "ex2", "ex2_bench.csv"))
+    rows = [r for r in rows if r["warmup"] == "0"]
+    if not rows:
+        print("skip: no ex2 benchmark data"); return
+    if any(r["valid"] != "1" for r in rows):
+        print("WARNING: ex2 rows with valid=0 are ignored")
+        rows = [r for r in rows if r["valid"] == "1"]
+    groups = defaultdict(list)
+    for r in rows:
+        groups[(r["scenario"], r["threads"], r["key_range"], r["strategy"])].append(r)
+
+    def stat(key):
+        g = groups.get(key)
+        if not g:
+            return None
+        ms = [float(r["elapsed_ms"]) for r in g]
+        return {"med": quant(ms, 0.5), "q1": quant(ms, 0.25), "q3": quant(ms, 0.75), "ops": int(g[0]["total_ops"]),
+                "p99": quant([float(r["p99_us"]) for r in g], 0.5), "n": len(g)}
+    cells = sorted({(k[0], k[1], k[2]) for k in groups})
+    lines = ["\\begin{tabular}{lrrrrrrr}", "\\toprule",
+             "kịch bản & luồng & khóa & Fine (ms) & Optimistic (ms) & Fine / Opt & P99 Fine ($\\mu$s) & P99 Opt ($\\mu$s) \\\\", "\\midrule"]
+    for (sc, th, kr) in cells:
+        f, o = stat((sc, th, kr, "Fine-Grained")), stat((sc, th, kr, "Optimistic"))
+        if not f or not o:
+            continue
+        lines.append("%s & %s & %s & %s [%s--%s] & %s [%s--%s] & %s & %s & %s \\\\" % (
+            sc.replace("&", "\\&"), th, kr, num(f["med"], 1), num(f["q1"], 1), num(f["q3"], 1), num(o["med"], 1), num(o["q1"], 1), num(o["q3"], 1),
+            num(f["med"] / o["med"], 2), num(f["p99"], 1), num(o["p99"], 1)))
+    lines += ["\\bottomrule", "\\end{tabular}"]
+    open(os.path.join(out, "tab_ex2.tex"), "w").write("\n".join(lines) + "\n")
+    print("wrote", os.path.join(out, "tab_ex2.tex"))
+    # throughput against thread count (scenario 4), shaded between the quartiles
+    ths = sorted({int(k[1]) for k in groups if k[0].startswith("4. Scaling")})
+    if ths:
+        fig, ax = plt.subplots(figsize=(4.6, 3.2))
+        for strat in ("Fine-Grained", "Optimistic"):
+            pts = []
+            for t in ths:
+                key = next((k for k in groups if k[0].startswith("4. Scaling") and int(k[1]) == t and k[3] == strat), None)
+                s = stat(key) if key else None
+                if s:
+                    pts.append((t, s["ops"] / s["med"] * 1000, s["ops"] / s["q3"] * 1000, s["ops"] / s["q1"] * 1000))
+            if pts:
+                ax.plot([p[0] for p in pts], [p[1] for p in pts], marker="o", label=strat)
+                ax.fill_between([p[0] for p in pts], [p[2] for p in pts], [p[3] for p in pts], alpha=0.2)
+        info = os.path.join(os.path.dirname(base), "platform_%s.json" % os.path.basename(base))
+        if os.path.exists(info):
+            import json
+            cores = json.load(open(info)).get("physical_cores")
+            if cores:
+                ax.axvline(cores, color="gray", linestyle="--", linewidth=0.8)
+        ax.set_xscale("log", base=2); ax.set_xlabel("số luồng"); ax.set_ylabel("thông lượng (thao tác/s)"); ax.legend(fontsize=7)
+        save(fig, out, "fig_ex2_scaling.pdf")
+
+
 def main():
     global DEC
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -342,7 +407,7 @@ def main():
     base = os.path.join(a.results, a.platform)
     out = os.path.join(a.out, a.platform)
     os.makedirs(out, exist_ok=True)
-    for step in (plain_speedup, window_threads, window_sweep, memory, sensitivity, sensitivity_figure, vector_quality, latency, insert_profile):
+    for step in (plain_speedup, window_threads, window_sweep, memory, sensitivity, sensitivity_figure, vector_quality, latency, insert_profile, ex2_bench):
         step(base, out)
 
 
