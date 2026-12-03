@@ -1,15 +1,15 @@
 {
  "git": {
-  "commit": "",
-  "describe": "",
-  "dirty": false
+  "commit": "2da152a",
+  "describe": "2da152a-dirty",
+  "dirty": true
  },
  "platform": "dangnhh_win_docker",
  "configs": {
   "par_coarse_ttas_T2_free_time_rho0_w100_s1": {
    "status": "done",
    "note": "",
-   "wall_s": 32.6,
+   "wall_s": 33.2,
    "rows": 900,
    "command": "/work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --golden /work/config/golden_time.csv --algo par --threads 2 --list coarse_ttas --obj time --rho 0 --w 100 --seed 1 --reps 2 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/smoke/par_coarse_ttas_T2_free_time_rho0_w100_s1.csv --smoke",
    "threads": 2,
@@ -25,7 +25,7 @@
    "pinned": false
   }
  },
- "binary": "bench build Dec  2 2026 15:45:59",
+ "binary": "bench build Dec  3 2026 14:28:52",
  "presets": {
   "_comment": "Windowed-list settings used by every grid unless a window sweep overrides them (docs/REPORT.md decision 31, TASKS A.22-A.23). Change only with a note in the report; a per-platform tuned best is reported separately.",
   "scalar": {
@@ -42,8 +42,8 @@
   }
  },
  "git_now": {
-  "commit": "",
-  "describe": "",
-  "dirty": false
+  "commit": "2da152a",
+  "describe": "2da152a-dirty",
+  "dirty": true
  }
 }

@@ -5,7 +5,13 @@
 #   docker compose run --rm exp python3 tools/experiment.py --platform docker --dry-run
 services:
   exp:
-    build: .
+    # Pass the commit from the host: .dockerignore excludes .git.
+    #   $env:GIT_DESCRIBE = git describe --always --dirty --tags
+    #   docker compose build --build-arg GIT_DESCRIBE=$env:GIT_DESCRIBE
+    build:
+      context: .
+      args:
+        GIT_DESCRIBE: ${GIT_DESCRIBE:-unknown}
     image: concurrent-astar
     working_dir: /work
     # Persist measurements on the host (git-trackable; not wiped when the container exits).

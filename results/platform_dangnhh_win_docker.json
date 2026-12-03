@@ -79,7 +79,7 @@
   "pinning_possible": true,
   "platform_name": "dangnhh_win_docker",
   "python": "3.12.3",
-  "ram_gb": 7.6,
+  "ram_gb": 11.7,
   "smt_threads_per_core": 2,
   "suggested_thread_counts": [
     1,

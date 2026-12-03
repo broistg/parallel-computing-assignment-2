@@ -9,10 +9,13 @@ Caveat: absolute timings will **not** match bare metal or WSL2 (Docker Desktop s
 From the repository root (PowerShell):
 
 ```powershell
-docker build -t concurrent-astar .
-# or:
-docker compose build
+docker build --build-arg GIT_DESCRIBE=$(git describe --always --dirty --tags) -t concurrent-astar .
+# or, same commit baked into the image:
+$env:GIT_DESCRIBE = git describe --always --dirty --tags
+docker compose build --build-arg GIT_DESCRIBE=$env:GIT_DESCRIBE
 ```
+
+`.dockerignore` leaves `.git` out of the image. Without `GIT_DESCRIBE`, `results/<platform>/.../manifest.json` records an empty commit. `tools/run_experiments.py` reads that variable when `git` is not available inside the container.
 
 ## Smoke (build + tests + ~1 minute benchmarks)
 
