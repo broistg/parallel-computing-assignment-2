@@ -2415,3 +2415,79 @@ skip: /work/results/dangnhh_mac/ex2/ex2_bench.csv not found
 skip: no ex2 benchmark data
 
 Done: vector, vector-plain, window-sweep, window-threads, alt, analyze. Send back results/dangnhh_mac/ (or results/dangnhh_mac/analysis/ if the CSVs are too large).
+
+=== ex2bench only 2026-12-04T12:28:33+07:00 ===
+ Container parallel_program_ex3-exp-run-8fffef48f0fc Creating 
+ Container parallel_program_ex3-exp-run-8fffef48f0fc Created 
+
+==================== stage: ex2bench ====================
+
+>>> Section-2 list benchmark (results/dangnhh_mac/ex2/ex2_bench.csv)
+    /work/build/ex2_list bench --platform dangnhh_mac --out /work/results/dangnhh_mac/ex2/ex2_bench.csv.partial --threads 1,2,4,8 --reps 10
+===Fine-grained Test Correctness===
+[PASS] Test 1: Kiểm tra tính bất biến và chống trùng lặp khi chạy đơn luồng
+[PASS] Test 2: Kiểm tra chống mất dữ liệu với 4,000 thao tác đồng thời
+[PASS] Test 3: Kiểm tra ước lượng 200,000 thao tác dồng thời, tranh chấp cao
+[PASS] Test 4: Kiểm tra Deadlock Freedom trên các Node liền kề
+ALL FINE-GRAINED STRATEGY TEST PASSED
+===Optimistic Test Correctness===
+[PASS] Test 1: Kiểm tra tính bất biến và chống trùng lặp khi chạy đơn luồng
+[PASS] Test 2: Kiểm tra chống mất dữ liệu với 4,000 thao tác đồng thời
+[PASS] Test 3: Kiểm tra ước lượng 200,000 thao tác dồng thời, tranh chấp cao
+[PASS] Test 4: Kiểm tra Deadlock Freedom trên các Node liền kề
+ALL OPTIMISTIC STRATEGY TEST PASSED
+ALL EX2 CHECKS PASSED
+Đang chạy đánh giá 4 kịch bản trên Fine-Grained và Optimistic
+-> Dang chay: 1. Read-Heavy (90/10)...
+-> Dang chay: 2. Write-Heavy (40/60)...
+-> Dang chay: 3a. High Contention...
+-> Dang chay: 3b. Low Contention...
+-> Dang chay: 4. Scaling (1T)...
+-> Dang chay: 4. Scaling (2T)...
+-> Dang chay: 4. Scaling (4T)...
+-> Dang chay: 4. Scaling (8T)...
+-> Dang chay: 4. Scaling (16T)...
+
+========================================================================================================
+Scenario                Strategy                 Threads      Keys     Time (ms)       Ops/sec P99 (us)
+--------------------------------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tools/experiment.py", line 209, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/tools/experiment.py", line 203, in main
+    FUNCS[stage](a)
+  File "/work/tools/experiment.py", line 165, in stage_ex2bench
+    os.replace(out + ".partial", out)
+FileNotFoundError: [Errno 2] No such file or directory: '/work/results/dangnhh_mac/ex2/ex2_bench.csv.partial' -> '/work/results/dangnhh_mac/ex2/ex2_bench.csv'
+
+
+=== ex2bench retry after image rebuild 2026-12-04T12:29:46+07:00 ===
+ Container parallel_program_ex3-exp-run-61301c64fcaa Creating 
+ Container parallel_program_ex3-exp-run-61301c64fcaa Created 
+
+==================== stage: ex2bench ====================
+
+>>> Section-2 list benchmark (results/dangnhh_mac/ex2/ex2_bench.csv)
+    /work/build/ex2_list bench --platform dangnhh_mac --out /work/results/dangnhh_mac/ex2/ex2_bench.csv.partial --threads 1,2,4,8 --reps 10
+Benchmark Section 2: 10 lần đo + 1 lần khởi động mỗi cấu hình, nền tảng 'dangnhh_mac'
+Scenario                Strategy       Threads    Keys      Med ms     Q1 ms     Q3 ms       Ops/s   P99 us
+1. Read-Heavy (90/10)   Fine-Grained         8    1000      645.31    620.04    741.62      124044    640.46
+1. Read-Heavy (90/10)   Optimistic           8    1000       39.48     39.04     40.22     2026518     29.48
+2. Write-Heavy (40/60)  Fine-Grained         8    1000      622.65    610.25    642.56      128515    610.50
+2. Write-Heavy (40/60)  Optimistic           8    1000       41.27     40.87     43.88     1938380     32.15
+3a. High Contention     Fine-Grained         8      40       33.68     32.65     34.31     2375123    129.96
+3a. High Contention     Optimistic           8      40       36.71     35.20     37.29     2179497    114.50
+3b. Low Contention      Fine-Grained         8    4000     1306.02   1297.78   1569.05       61255    472.81
+3b. Low Contention      Optimistic           8    4000      246.92    233.20    283.79      324036    116.10
+4. Scaling (1T)         Fine-Grained         1    1000      174.02    172.72    175.61      459729      4.17
+4. Scaling (1T)         Optimistic           1    1000      103.46    102.13    105.39      773310      2.46
+4. Scaling (2T)         Fine-Grained         2    1000      340.11    338.70    352.06      235215     39.04
+4. Scaling (2T)         Optimistic           2    1000       70.52     68.76     75.89     1134490      5.04
+4. Scaling (4T)         Fine-Grained         4    1000      722.74    515.96    783.87      110725    234.62
+4. Scaling (4T)         Optimistic           4    1000       45.35     43.97     48.43     1764019      9.23
+4. Scaling (8T)         Fine-Grained         8    1000      644.26    626.27    670.97      124189    632.46
+4. Scaling (8T)         Optimistic           8    1000       54.26     48.29     75.09     1487167     37.63
+-> đã ghi /work/results/dangnhh_mac/ex2/ex2_bench.csv.partial
+
+Done: ex2bench. Send back results/dangnhh_mac/ (or results/dangnhh_mac/analysis/ if the CSVs are too large).
