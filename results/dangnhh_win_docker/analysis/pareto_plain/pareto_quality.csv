@@ -1,0 +1,6 @@
+platform,config,algo,list,threads,rho,w,seed,rows,hv_ratio_mean,hv_ratio_min,exact_points_found_pct,front_size_mean,golden_front_size_mean,expansions_per_query,labels_per_query,peak_rss_kb,path_failures_or_overflow
+dangnhh_win_docker,pareto_par_coarse_ttas_T14_pin_vector_rho0_w100_s1,par,coarse_ttas,14,0,100,1,72,1.0000,1.0000,100.00,4.4,4.4,10190,10877,81552,0
+dangnhh_win_docker,pareto_par_coarse_ttas_T1_pin_vector_rho0_w100_s1,par,coarse_ttas,1,0,100,1,72,1.0000,1.0000,100.00,4.4,4.4,10137,10812,81584,0
+dangnhh_win_docker,pareto_par_fine_ttas_T14_pin_vector_rho0_w100_s1,par,fine_ttas,14,0,100,1,72,1.0000,1.0000,100.00,4.4,4.4,10186,10873,81656,0
+dangnhh_win_docker,pareto_par_fine_ttas_T1_pin_vector_rho0_w100_s1,par,fine_ttas,1,0,100,1,72,1.0000,1.0000,100.00,4.4,4.4,10137,10812,81660,0
+dangnhh_win_docker,pareto_seq_vector_rho0_w100_s1,seq,pq,1,0,100,1,72,1.0000,1.0000,100.00,4.4,4.4,10137,10812,81600,0

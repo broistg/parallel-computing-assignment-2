@@ -1,0 +1,13 @@
+platform,list,threads,pinned,bin,median_ms,speedup_vs_heap,speedup_vs_T1,efficiency
+dangnhh_win_docker,coarse_ttas,14,1,0,48.117,0.160,0.371,0.026
+dangnhh_win_docker,coarse_ttas,14,1,1,406.968,0.086,0.559,0.040
+dangnhh_win_docker,coarse_ttas,14,1,all,455.085,0.094,0.545,0.039
+dangnhh_win_docker,coarse_ttas,1,1,0,17.835,0.433,1.000,1.000
+dangnhh_win_docker,coarse_ttas,1,1,1,227.453,0.153,1.000,1.000
+dangnhh_win_docker,coarse_ttas,1,1,all,248.134,0.173,1.000,1.000
+dangnhh_win_docker,fine_ttas,14,1,0,24.768,0.312,1.433,0.102
+dangnhh_win_docker,fine_ttas,14,1,1,161.196,0.216,2.634,0.188
+dangnhh_win_docker,fine_ttas,14,1,all,185.965,0.231,2.475,0.177
+dangnhh_win_docker,fine_ttas,1,1,0,35.489,0.217,1.000,1.000
+dangnhh_win_docker,fine_ttas,1,1,1,424.595,0.082,1.000,1.000
+dangnhh_win_docker,fine_ttas,1,1,all,460.259,0.093,1.000,1.000

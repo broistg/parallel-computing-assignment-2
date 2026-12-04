@@ -95,6 +95,681 @@
    "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd4096_wb8_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 4096 --batch 8 --window-skip-empty",
    "threads": 1,
    "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd16384_wb8_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 17.1,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd16384_wb8_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 16384 --batch 8 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd1024_wb4_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 25.1,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd1024_wb4_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 1024 --batch 4 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd1024_wb16_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 62.4,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd1024_wb16_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 1024 --batch 16 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd16384_wb16_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 41.7,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd16384_wb16_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 16384 --batch 16 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd16384_wb16_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 108.6,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd16384_wb16_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 16384 --batch 16 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd4096_wb8_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 35.3,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd4096_wb8_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 4096 --batch 8 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd4096_wb16_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 65.5,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd4096_wb16_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 4096 --batch 16 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd16384_wb8_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 30.6,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd16384_wb8_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 16384 --batch 8 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd4096_wb8_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 24.4,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd4096_wb8_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 4096 --batch 8 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd16384_wb8_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 37.9,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd16384_wb8_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 16384 --batch 8 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd16384_wb4_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 37.7,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd16384_wb4_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 16384 --batch 4 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd1024_wb16_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 48.8,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd1024_wb16_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 1024 --batch 16 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd1024_wb4_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 58.9,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd1024_wb4_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 1024 --batch 4 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd16384_wb16_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 27.4,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd16384_wb16_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 16384 --batch 16 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd16384_wb4_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 21.3,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd16384_wb4_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 16384 --batch 4 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd16384_wb16_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 19.8,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd16384_wb16_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 16384 --batch 16 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd1024_wb8_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 25.0,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd1024_wb8_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 1024 --batch 8 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd1024_wb8_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 54.1,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd1024_wb8_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 1024 --batch 8 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd4096_wb16_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 33.5,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd4096_wb16_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 4096 --batch 16 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd4096_wb4_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 34.7,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd4096_wb4_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 4096 --batch 4 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd16384_wb8_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 34.4,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd16384_wb8_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 16384 --batch 8 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd16384_wb16_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 22.6,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd16384_wb16_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 16384 --batch 16 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd16384_wb8_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 19.8,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd16384_wb8_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 16384 --batch 8 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd1024_wb4_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 54.1,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd1024_wb4_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 1024 --batch 4 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd4096_wb8_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 33.4,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd4096_wb8_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 4096 --batch 8 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd4096_wb16_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 33.1,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd4096_wb16_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 4096 --batch 16 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd4096_wb4_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 36.9,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd4096_wb4_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 4096 --batch 4 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd1024_wb4_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 71.6,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd1024_wb4_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 1024 --batch 4 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd4096_wb8_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 18.1,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd4096_wb8_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 4096 --batch 8 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd4096_wb4_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 18.2,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd4096_wb4_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 4096 --batch 4 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd1024_wb8_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 22.1,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd1024_wb8_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 1024 --batch 8 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd1024_wb16_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 109.2,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd1024_wb16_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 1024 --batch 16 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd4096_wb16_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 83.6,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd4096_wb16_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 4096 --batch 16 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd4096_wb4_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 36.9,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd4096_wb4_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 4096 --batch 4 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd4096_wb8_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 18.7,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd4096_wb8_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 4096 --batch 8 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd1024_wb8_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 63.8,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd1024_wb8_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 1024 --batch 8 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd16384_wb16_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 36.3,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd16384_wb16_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 16384 --batch 16 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd16384_wb8_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 15.9,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd16384_wb8_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 16384 --batch 8 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd16384_wb4_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 36.3,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd16384_wb4_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 16384 --batch 4 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd16384_wb4_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 18.7,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd16384_wb4_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 16384 --batch 4 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd4096_wb8_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 47.0,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd4096_wb8_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 4096 --batch 8 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd16384_wb4_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 37.3,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd16384_wb4_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 16384 --batch 4 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd16384_wb4_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 16.8,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd16384_wb4_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 16384 --batch 4 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd4096_wb16_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 33.5,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd4096_wb16_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 4096 --batch 16 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd16384_wb8_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 34.5,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd16384_wb8_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 16384 --batch 8 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd1024_wb4_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 21.4,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd1024_wb4_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 1024 --batch 4 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd1024_wb4_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 75.4,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd1024_wb4_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 1024 --batch 4 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd1024_wb8_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 65.2,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd1024_wb8_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 1024 --batch 8 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd1024_wb16_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 45.6,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd1024_wb16_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 1024 --batch 16 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd1024_wb8_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 49.6,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd1024_wb8_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 1024 --batch 8 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd1024_wb8_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 54.4,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd1024_wb8_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 1024 --batch 8 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd1024_wb8_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 49.8,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd1024_wb8_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 1024 --batch 8 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd4096_wb4_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 34.4,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd4096_wb4_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 4096 --batch 4 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd16384_wb16_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 34.7,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd16384_wb16_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 16384 --batch 16 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd16384_wb16_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 35.3,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd16384_wb16_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 16384 --batch 16 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd4096_wb16_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 33.5,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd4096_wb16_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 4096 --batch 16 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd1024_wb4_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 53.7,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd1024_wb4_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 1024 --batch 4 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd4096_wb4_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 34.1,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd4096_wb4_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 4096 --batch 4 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd4096_wb16_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 23.7,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd4096_wb16_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 4096 --batch 16 --window-slack 64 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd16384_wb4_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 18.5,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd16384_wb4_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 16384 --batch 4 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T14_pin_wd1024_wb16_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 93.2,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T14_pin_wd1024_wb16_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 1024 --batch 16 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd16384_wb8_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 36.9,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd16384_wb8_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 16384 --batch 8 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd1024_wb16_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 44.9,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd1024_wb16_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 1024 --batch 16 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd1024_wb4_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 59.8,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd1024_wb4_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 1024 --batch 4 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd4096_wb8_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 33.3,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd4096_wb8_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 4096 --batch 8 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T14_pin_wd1024_wb16_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 38.1,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 14 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T14_pin_wd1024_wb16_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14,16,18,20,22,24,26 --window-div 1024 --batch 16 --window-skip-empty",
+   "threads": 14,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd16384_wb4_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 36.7,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd16384_wb4_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 16384 --batch 4 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 17.7,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 8 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14 --window-div 16384 --batch 12 --window-slack 64 --window-skip-empty",
+   "threads": 8,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T1_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 36.1,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T1_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 16384 --batch 12 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 14.5,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 8 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6,8,10,12,14 --window-div 16384 --batch 12 --window-slack 64 --window-skip-empty",
+   "threads": 8,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T4_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 17.4,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 4 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T4_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6 --window-div 16384 --batch 12 --window-slack 64 --window-skip-empty",
+   "threads": 4,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T2_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 24.1,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 2 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T2_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2 --window-div 16384 --batch 12 --window-slack 64 --window-skip-empty",
+   "threads": 2,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T2_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 26.1,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 2 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T2_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2 --window-div 16384 --batch 12 --window-slack 64 --window-skip-empty",
+   "threads": 2,
+   "pinned": true
+  },
+  "pareto_par_win_fine_ttas_T4_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 18.2,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 4 --list win_fine_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_fine_ttas_T4_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1.csv --cpus 0,2,4,6 --window-div 16384 --batch 12 --window-slack 64 --window-skip-empty",
+   "threads": 4,
+   "pinned": true
+  },
+  "pareto_par_win_coarse_ttas_T1_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1": {
+   "status": "done",
+   "note": "",
+   "wall_s": 34.6,
+   "rows": 285,
+   "command": "/work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --algo par --threads 1 --list win_coarse_ttas --rho 0 --w 100 --seed 1 --reps 5 --platform dangnhh_win_docker --out /work/results/dangnhh_win_docker/pareto_window/pareto_par_win_coarse_ttas_T1_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1.csv --cpus 0 --window-div 16384 --batch 12 --window-slack 64 --window-skip-empty",
+   "threads": 1,
+   "pinned": true
   }
  },
  "binary": "bench_pareto build Dec  3 2026 14:28:52",

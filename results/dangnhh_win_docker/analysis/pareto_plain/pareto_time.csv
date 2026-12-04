@@ -1,0 +1,16 @@
+platform,config,algo,list,threads,pinned,rho,w,seed,bin,median_ms,q1_ms,q3_ms,n
+dangnhh_win_docker,pareto_par_coarse_ttas_T14_pin_vector_rho0_w100_s1,par,coarse_ttas,14,1,0,100,1,0,48.117,47.597,48.119,3
+dangnhh_win_docker,pareto_par_coarse_ttas_T14_pin_vector_rho0_w100_s1,par,coarse_ttas,14,1,0,100,1,1,406.968,399.370,411.969,3
+dangnhh_win_docker,pareto_par_coarse_ttas_T14_pin_vector_rho0_w100_s1,par,coarse_ttas,14,1,0,100,1,all,455.085,447.489,459.566,3
+dangnhh_win_docker,pareto_par_coarse_ttas_T1_pin_vector_rho0_w100_s1,par,coarse_ttas,1,1,0,100,1,0,17.835,17.486,19.418,3
+dangnhh_win_docker,pareto_par_coarse_ttas_T1_pin_vector_rho0_w100_s1,par,coarse_ttas,1,1,0,100,1,1,227.453,227.293,230.934,3
+dangnhh_win_docker,pareto_par_coarse_ttas_T1_pin_vector_rho0_w100_s1,par,coarse_ttas,1,1,0,100,1,all,248.134,246.711,249.843,3
+dangnhh_win_docker,pareto_par_fine_ttas_T14_pin_vector_rho0_w100_s1,par,fine_ttas,14,1,0,100,1,0,24.768,24.761,25.042,3
+dangnhh_win_docker,pareto_par_fine_ttas_T14_pin_vector_rho0_w100_s1,par,fine_ttas,14,1,0,100,1,1,161.196,160.213,161.331,3
+dangnhh_win_docker,pareto_par_fine_ttas_T14_pin_vector_rho0_w100_s1,par,fine_ttas,14,1,0,100,1,all,185.965,184.974,186.373,3
+dangnhh_win_docker,pareto_par_fine_ttas_T1_pin_vector_rho0_w100_s1,par,fine_ttas,1,1,0,100,1,0,35.489,35.319,35.576,3
+dangnhh_win_docker,pareto_par_fine_ttas_T1_pin_vector_rho0_w100_s1,par,fine_ttas,1,1,0,100,1,1,424.595,423.614,429.920,3
+dangnhh_win_docker,pareto_par_fine_ttas_T1_pin_vector_rho0_w100_s1,par,fine_ttas,1,1,0,100,1,all,460.259,459.190,465.327,3
+dangnhh_win_docker,pareto_seq_vector_rho0_w100_s1,seq,pq,1,0,0,100,1,0,7.715,7.521,7.873,3
+dangnhh_win_docker,pareto_seq_vector_rho0_w100_s1,seq,pq,1,0,0,100,1,1,34.884,34.868,35.276,3
+dangnhh_win_docker,pareto_seq_vector_rho0_w100_s1,seq,pq,1,0,0,100,1,all,42.915,42.742,42.955,3
