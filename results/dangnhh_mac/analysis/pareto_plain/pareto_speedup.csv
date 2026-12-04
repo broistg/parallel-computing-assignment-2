@@ -1,0 +1,13 @@
+platform,list,threads,pinned,bin,median_ms,speedup_vs_heap,speedup_vs_T1,efficiency
+dangnhh_mac,coarse_ttas,1,1,0,28.849,0.495,1.000,1.000
+dangnhh_mac,coarse_ttas,1,1,1,275.050,0.235,1.000,1.000
+dangnhh_mac,coarse_ttas,1,1,all,303.935,0.259,1.000,1.000
+dangnhh_mac,coarse_ttas,8,1,0,102.211,0.140,0.282,0.035
+dangnhh_mac,coarse_ttas,8,1,1,548.181,0.118,0.502,0.063
+dangnhh_mac,coarse_ttas,8,1,all,653.357,0.121,0.465,0.058
+dangnhh_mac,fine_ttas,1,1,0,30.443,0.469,1.000,1.000
+dangnhh_mac,fine_ttas,1,1,1,373.572,0.173,1.000,1.000
+dangnhh_mac,fine_ttas,1,1,all,403.982,0.195,1.000,1.000
+dangnhh_mac,fine_ttas,8,1,0,490.401,0.029,0.062,0.008
+dangnhh_mac,fine_ttas,8,1,1,7497.568,0.009,0.050,0.006
+dangnhh_mac,fine_ttas,8,1,all,7903.679,0.010,0.051,0.006
