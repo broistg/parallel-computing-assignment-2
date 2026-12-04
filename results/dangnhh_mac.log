@@ -2053,3 +2053,441 @@ date: 2026-12-03T13:01:31+07:00
 platform dangnhh_mac: 23 configurations x 1 pass(es), threads [1, 2, 4, 8], lists ['win_coarse_ttas', 'win_fine_ttas']
 
 RESUME_EXIT=137
+
+=== resume 2026-12-03T23:26:23+07:00 (stages: vector,vector-plain,window-sweep,window-threads,alt,analyze) ===
+ Container parallel_program_ex3-exp-run-464ae5eca0f4 Creating 
+ Container parallel_program_ex3-exp-run-464ae5eca0f4 Created 
+
+==================== stage: vector ====================
+
+>>> vector study (windowed lists at the preset)
+    /usr/bin/python3 tools/run_experiments.py --platform dangnhh_mac --grid pareto --lists win_coarse_ttas,win_fine_ttas
+platform dangnhh_mac: 23 configurations x 1 pass(es), threads [1, 2, 4, 8], lists ['win_coarse_ttas', 'win_fine_ttas']
+[run1 15/23] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho250_w120_s1 done       2364.6s  elapsed 39.4 min 
+[run1 16/23] pareto_seq_vector_rho0_w150_s1                                 done         21.8s  elapsed 39.8 min 
+[run1 17/23] pareto_par_win_fine_ttas_T2_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         53.9s  elapsed 40.7 min 
+[run1 18/23] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho500_w100_s1 done       2286.4s  elapsed 78.8 min 
+[run1 19/23] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho250_w100_s2 done        309.2s  elapsed 83.9 min 
+[run1 20/23] pareto_seq_vector_rho0_w100_s1                                 done         70.8s  elapsed 85.1 min 
+[run1 21/23] pareto_par_win_coarse_ttas_T2_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         33.0s  elapsed 85.7 min 
+[run1 22/23] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho500_w100_s2 timeout    2700.2s  elapsed 130.7 min >45 min
+[run1 23/23] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         88.5s  elapsed 132.1 min 
+
+PROBLEMS:
+  run1 pareto_par_win_coarse_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho500_w100_s2: timeout >45 min
+NOTE: stage 'vector study (windowed lists at the preset)' reported problems (timeouts or failures); see the PROBLEMS list above and keep going.
+
+==================== stage: vector-plain ====================
+
+>>> plain lists on the short vector bins
+    /usr/bin/python3 tools/run_experiments.py --platform dangnhh_mac --grid pareto-plain --lists coarse_ttas,fine_ttas --reps 3 --skip-timeouts
+platform dangnhh_mac: 5 configurations x 1 pass(es), threads [1, 2, 4, 8], lists ['coarse_ttas', 'fine_ttas']
+[run1 1/5] pareto_par_coarse_ttas_T1_pin_vector_rho0_w100_s1              done          1.4s  elapsed 0.0 min 
+[run1 2/5] pareto_par_coarse_ttas_T8_pin_vector_rho0_w100_s1              done          2.9s  elapsed 0.1 min 
+[run1 3/5] pareto_par_fine_ttas_T8_pin_vector_rho0_w100_s1                done         32.9s  elapsed 0.6 min 
+[run1 4/5] pareto_par_fine_ttas_T1_pin_vector_rho0_w100_s1                done          2.1s  elapsed 0.7 min 
+[run1 5/5] pareto_seq_vector_rho0_w100_s1                                 done          0.6s  elapsed 0.7 min 
+
+all configurations done, results in /work/results/dangnhh_mac
+
+==================== stage: window-sweep ====================
+
+>>> window sweep, scalar
+    /usr/bin/python3 tools/run_experiments.py --platform dangnhh_mac --grid window --lists win_coarse_ttas,win_fine_ttas --window-divs 1024,4096,16384 --window-batches 4,8,16 --window-skip-empty --skip-timeouts --window-slacks off
+platform dangnhh_mac: 39 configurations x 1 pass(es), threads [1, 2, 4, 8], lists ['win_coarse_ttas', 'win_fine_ttas']
+[run1 1/39] par_win_fine_ttas_T8_pin_wd16384_wb8_se_time_rho0_w100_s1      done         82.4s  elapsed 1.4 min 
+[run1 2/39] par_win_coarse_ttas_T8_pin_wd1024_wb16_se_time_rho0_w100_s1    done         46.5s  elapsed 2.1 min 
+[run1 3/39] par_win_coarse_ttas_T1_pin_wd4096_wb4_se_time_rho0_w100_s1     done         35.8s  elapsed 2.7 min 
+[run1 4/39] par_win_fine_ttas_T1_pin_wd4096_wb8_se_time_rho0_w100_s1       done         41.5s  elapsed 3.4 min 
+[run1 5/39] par_win_coarse_ttas_T1_pin_wd1024_wb4_se_time_rho0_w100_s1     done         33.4s  elapsed 4.0 min 
+[run1 6/39] par_win_coarse_ttas_T1_pin_wd16384_wb4_se_time_rho0_w100_s1    done         49.0s  elapsed 4.8 min 
+[run1 7/39] par_win_coarse_ttas_T8_pin_wd4096_wb8_se_time_rho0_w100_s1     done         89.9s  elapsed 6.3 min 
+[run1 9/39] par_win_coarse_ttas_T8_pin_wd4096_wb16_se_time_rho0_w100_s1    done         60.4s  elapsed 7.3 min 
+[run1 10/39] par_win_fine_ttas_T1_pin_wd4096_wb16_se_time_rho0_w100_s1      done         44.6s  elapsed 8.1 min 
+[run1 11/39] par_win_fine_ttas_T1_pin_wd16384_wb16_se_time_rho0_w100_s1     done         49.9s  elapsed 8.9 min 
+[run1 13/39] par_win_coarse_ttas_T8_pin_wd16384_wb16_se_time_rho0_w100_s1   done         47.6s  elapsed 9.7 min 
+[run1 14/39] par_win_coarse_ttas_T1_pin_wd1024_wb16_se_time_rho0_w100_s1    done         34.4s  elapsed 10.3 min 
+[run1 15/39] par_win_coarse_ttas_T8_pin_wd16384_wb4_se_time_rho0_w100_s1    done         56.6s  elapsed 11.2 min 
+[run1 16/39] par_win_coarse_ttas_T8_pin_wd4096_wb4_se_time_rho0_w100_s1     done         53.9s  elapsed 12.1 min 
+[run1 17/39] par_win_coarse_ttas_T8_pin_wd16384_wb8_se_time_rho0_w100_s1    done         50.9s  elapsed 13.0 min 
+[run1 18/39] par_win_fine_ttas_T1_pin_wd16384_wb8_se_time_rho0_w100_s1      done         43.4s  elapsed 13.7 min 
+[run1 19/39] par_win_fine_ttas_T1_pin_wd4096_wb4_se_time_rho0_w100_s1       done         40.0s  elapsed 14.3 min 
+[run1 20/39] par_win_fine_ttas_T8_pin_wd4096_wb4_se_time_rho0_w100_s1       done         84.8s  elapsed 15.8 min 
+[run1 21/39] par_win_coarse_ttas_T8_pin_wd1024_wb4_se_time_rho0_w100_s1     done         50.2s  elapsed 16.6 min 
+[run1 22/39] par_win_fine_ttas_T8_pin_wd16384_wb4_se_time_rho0_w100_s1      done         81.4s  elapsed 18.0 min 
+[run1 23/39] par_win_coarse_ttas_T1_pin_wd1024_wb8_se_time_rho0_w100_s1     done         32.6s  elapsed 18.5 min 
+[run1 24/39] par_win_fine_ttas_T8_pin_wd1024_wb4_se_time_rho0_w100_s1       done         75.4s  elapsed 19.8 min 
+[run1 25/39] par_win_fine_ttas_T1_pin_wd1024_wb16_se_time_rho0_w100_s1      done         38.8s  elapsed 20.4 min 
+[run1 26/39] par_win_coarse_ttas_T1_pin_wd16384_wb16_se_time_rho0_w100_s1   done         43.7s  elapsed 21.1 min 
+[run1 27/39] par_win_coarse_ttas_T1_pin_wd16384_wb8_se_time_rho0_w100_s1    done         40.5s  elapsed 21.8 min 
+[run1 28/39] par_win_fine_ttas_T8_pin_wd1024_wb16_se_time_rho0_w100_s1      done         67.0s  elapsed 22.9 min 
+[run1 29/39] par_win_fine_ttas_T1_pin_wd1024_wb4_se_time_rho0_w100_s1       done         44.3s  elapsed 23.7 min 
+[run1 30/39] par_win_fine_ttas_T8_pin_wd4096_wb8_se_time_rho0_w100_s1       done         70.2s  elapsed 24.8 min 
+[run1 31/39] par_win_fine_ttas_T8_pin_wd16384_wb16_se_time_rho0_w100_s1     done         73.5s  elapsed 26.1 min 
+[run1 32/39] par_win_fine_ttas_T8_pin_wd4096_wb16_se_time_rho0_w100_s1      done         62.2s  elapsed 27.1 min 
+[run1 33/39] par_win_coarse_ttas_T8_pin_wd1024_wb8_se_time_rho0_w100_s1     done         47.9s  elapsed 27.9 min 
+[run1 34/39] par_win_fine_ttas_T1_pin_wd16384_wb4_se_time_rho0_w100_s1      done         43.6s  elapsed 28.6 min 
+[run1 35/39] par_win_fine_ttas_T1_pin_wd1024_wb8_se_time_rho0_w100_s1       done         43.3s  elapsed 29.3 min 
+[run1 37/39] par_win_coarse_ttas_T1_pin_wd4096_wb8_se_time_rho0_w100_s1     done         36.4s  elapsed 30.0 min 
+[run1 38/39] par_win_fine_ttas_T8_pin_wd1024_wb8_se_time_rho0_w100_s1       done         74.5s  elapsed 31.2 min 
+[run1 39/39] par_win_coarse_ttas_T1_pin_wd4096_wb16_se_time_rho0_w100_s1    done         34.4s  elapsed 31.8 min 
+
+all configurations done, results in /work/results/dangnhh_mac
+
+>>> window sweep, vector (slack off and 64)
+    /usr/bin/python3 tools/run_experiments.py --platform dangnhh_mac --grid pareto-window --lists win_coarse_ttas,win_fine_ttas --window-divs 1024,4096,16384 --window-batches 4,8,16 --window-skip-empty --skip-timeouts --window-slacks off,64
+platform dangnhh_mac: 73 configurations x 1 pass(es), threads [1, 2, 4, 8], lists ['win_coarse_ttas', 'win_fine_ttas']
+[run1 1/73] pareto_par_win_coarse_ttas_T8_pin_wd4096_wb4_sl64_se_vector_rho0_w100_s1 done         52.1s  elapsed 0.9 min 
+[run1 2/73] pareto_par_win_fine_ttas_T8_pin_wd4096_wb16_se_vector_rho0_w100_s1 done         50.3s  elapsed 1.7 min 
+[run1 3/73] pareto_par_win_fine_ttas_T8_pin_wd4096_wb4_se_vector_rho0_w100_s1 done         60.8s  elapsed 2.7 min 
+[run1 5/73] pareto_par_win_fine_ttas_T8_pin_wd1024_wb16_sl64_se_vector_rho0_w100_s1 done         80.5s  elapsed 4.1 min 
+[run1 6/73] pareto_par_win_fine_ttas_T1_pin_wd4096_wb8_se_vector_rho0_w100_s1 done         56.9s  elapsed 5.0 min 
+[run1 7/73] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb8_sl64_se_vector_rho0_w100_s1 done         46.2s  elapsed 5.8 min 
+[run1 8/73] pareto_par_win_fine_ttas_T8_pin_wd1024_wb4_se_vector_rho0_w100_s1 done        134.7s  elapsed 8.0 min 
+[run1 9/73] pareto_par_win_coarse_ttas_T1_pin_wd1024_wb16_sl64_se_vector_rho0_w100_s1 done         83.1s  elapsed 9.4 min 
+[run1 10/73] pareto_par_win_fine_ttas_T1_pin_wd16384_wb16_sl64_se_vector_rho0_w100_s1 done         59.1s  elapsed 10.4 min 
+[run1 11/73] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb16_se_vector_rho0_w100_s1 done         39.7s  elapsed 11.1 min 
+[run1 12/73] pareto_par_win_coarse_ttas_T1_pin_wd4096_wb8_se_vector_rho0_w100_s1 done         53.6s  elapsed 11.9 min 
+[run1 13/73] pareto_par_win_coarse_ttas_T8_pin_wd4096_wb16_sl64_se_vector_rho0_w100_s1 done         39.7s  elapsed 12.6 min 
+[run1 14/73] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb8_se_vector_rho0_w100_s1 done         42.2s  elapsed 13.3 min 
+[run1 15/73] pareto_par_win_coarse_ttas_T8_pin_wd4096_wb8_sl64_se_vector_rho0_w100_s1 done         45.4s  elapsed 14.1 min 
+[run1 16/73] pareto_par_win_fine_ttas_T1_pin_wd16384_wb8_sl64_se_vector_rho0_w100_s1 done         60.1s  elapsed 15.1 min 
+[run1 17/73] pareto_par_win_fine_ttas_T1_pin_wd16384_wb4_se_vector_rho0_w100_s1 done         59.5s  elapsed 16.1 min 
+[run1 18/73] pareto_par_win_coarse_ttas_T1_pin_wd1024_wb16_se_vector_rho0_w100_s1 done         84.0s  elapsed 17.5 min 
+[run1 19/73] pareto_par_win_coarse_ttas_T1_pin_wd1024_wb4_sl64_se_vector_rho0_w100_s1 done        100.2s  elapsed 19.1 min 
+[run1 20/73] pareto_par_win_fine_ttas_T8_pin_wd16384_wb16_se_vector_rho0_w100_s1 done         55.6s  elapsed 20.1 min 
+[run1 21/73] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb4_se_vector_rho0_w100_s1 done         45.7s  elapsed 20.8 min 
+[run1 22/73] pareto_par_win_fine_ttas_T8_pin_wd16384_wb16_sl64_se_vector_rho0_w100_s1 done         45.1s  elapsed 21.6 min 
+[run1 23/73] pareto_par_win_fine_ttas_T8_pin_wd1024_wb8_se_vector_rho0_w100_s1 done        127.9s  elapsed 23.7 min 
+[run1 24/73] pareto_par_win_coarse_ttas_T1_pin_wd1024_wb8_se_vector_rho0_w100_s1 done         93.1s  elapsed 25.3 min 
+[run1 25/73] pareto_par_win_fine_ttas_T1_pin_wd4096_wb16_se_vector_rho0_w100_s1 done         52.1s  elapsed 26.1 min 
+[run1 26/73] pareto_par_win_coarse_ttas_T1_pin_wd4096_wb4_sl64_se_vector_rho0_w100_s1 done         48.8s  elapsed 26.9 min 
+[run1 27/73] pareto_par_win_coarse_ttas_T1_pin_wd16384_wb8_se_vector_rho0_w100_s1 done         50.1s  elapsed 27.8 min 
+[run1 28/73] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb16_sl64_se_vector_rho0_w100_s1 done         37.6s  elapsed 28.4 min 
+[run1 29/73] pareto_par_win_fine_ttas_T8_pin_wd16384_wb8_se_vector_rho0_w100_s1 done         56.0s  elapsed 29.3 min 
+[run1 30/73] pareto_par_win_fine_ttas_T1_pin_wd1024_wb4_se_vector_rho0_w100_s1 done         81.7s  elapsed 30.7 min 
+[run1 31/73] pareto_par_win_fine_ttas_T1_pin_wd4096_wb8_sl64_se_vector_rho0_w100_s1 done         55.3s  elapsed 31.6 min 
+[run1 32/73] pareto_par_win_coarse_ttas_T1_pin_wd4096_wb16_sl64_se_vector_rho0_w100_s1 done         54.5s  elapsed 32.5 min 
+[run1 33/73] pareto_par_win_coarse_ttas_T1_pin_wd4096_wb4_se_vector_rho0_w100_s1 done         55.2s  elapsed 33.5 min 
+[run1 34/73] pareto_par_win_coarse_ttas_T8_pin_wd1024_wb4_sl64_se_vector_rho0_w100_s1 done        107.8s  elapsed 35.3 min 
+[run1 35/73] pareto_par_win_fine_ttas_T8_pin_wd4096_wb8_sl64_se_vector_rho0_w100_s1 done         52.6s  elapsed 36.1 min 
+[run1 36/73] pareto_par_win_fine_ttas_T8_pin_wd4096_wb4_sl64_se_vector_rho0_w100_s1 done         59.3s  elapsed 37.1 min 
+[run1 37/73] pareto_par_win_fine_ttas_T8_pin_wd1024_wb8_sl64_se_vector_rho0_w100_s1 done         95.4s  elapsed 38.7 min 
+[run1 38/73] pareto_par_win_coarse_ttas_T8_pin_wd1024_wb16_sl64_se_vector_rho0_w100_s1 done         88.3s  elapsed 40.2 min 
+[run1 39/73] pareto_par_win_coarse_ttas_T8_pin_wd4096_wb16_se_vector_rho0_w100_s1 done         35.4s  elapsed 40.8 min 
+[run1 40/73] pareto_par_win_coarse_ttas_T8_pin_wd4096_wb4_se_vector_rho0_w100_s1 done         54.7s  elapsed 41.7 min 
+[run1 41/73] pareto_par_win_fine_ttas_T8_pin_wd4096_wb8_se_vector_rho0_w100_s1 done         54.8s  elapsed 42.6 min 
+[run1 42/73] pareto_par_win_coarse_ttas_T8_pin_wd1024_wb8_sl64_se_vector_rho0_w100_s1 done        155.7s  elapsed 45.2 min 
+[run1 43/73] pareto_par_win_fine_ttas_T1_pin_wd16384_wb16_se_vector_rho0_w100_s1 done         71.8s  elapsed 46.4 min 
+[run1 44/73] pareto_par_win_fine_ttas_T8_pin_wd16384_wb8_sl64_se_vector_rho0_w100_s1 done       3496.6s  elapsed 104.7 min 
+[run1 45/73] pareto_par_win_coarse_ttas_T1_pin_wd16384_wb4_sl64_se_vector_rho0_w100_s1 done         34.8s  elapsed 105.2 min 
+[run1 46/73] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb4_sl64_se_vector_rho0_w100_s1 done         70.6s  elapsed 106.4 min 
+[run1 47/73] pareto_par_win_coarse_ttas_T8_pin_wd4096_wb8_se_vector_rho0_w100_s1 done         29.2s  elapsed 106.9 min 
+[run1 48/73] pareto_par_win_fine_ttas_T1_pin_wd16384_wb4_sl64_se_vector_rho0_w100_s1 done         38.5s  elapsed 107.5 min 
+[run1 49/73] pareto_par_win_fine_ttas_T8_pin_wd16384_wb4_sl64_se_vector_rho0_w100_s1 done         77.1s  elapsed 108.8 min 
+[run1 50/73] pareto_par_win_fine_ttas_T1_pin_wd4096_wb16_sl64_se_vector_rho0_w100_s1 done         38.5s  elapsed 109.5 min 
+[run1 51/73] pareto_par_win_coarse_ttas_T1_pin_wd16384_wb8_sl64_se_vector_rho0_w100_s1 done         36.5s  elapsed 110.1 min 
+[run1 52/73] pareto_par_win_fine_ttas_T8_pin_wd1024_wb4_sl64_se_vector_rho0_w100_s1 done        145.8s  elapsed 112.5 min 
+[run1 53/73] pareto_par_win_coarse_ttas_T8_pin_wd1024_wb4_se_vector_rho0_w100_s1 done         76.6s  elapsed 113.8 min 
+[run1 54/73] pareto_par_win_coarse_ttas_T8_pin_wd1024_wb8_se_vector_rho0_w100_s1 done         60.4s  elapsed 114.8 min 
+[run1 55/73] pareto_par_win_fine_ttas_T1_pin_wd1024_wb16_sl64_se_vector_rho0_w100_s1 done         38.0s  elapsed 115.4 min 
+[run1 56/73] pareto_par_win_fine_ttas_T1_pin_wd1024_wb8_sl64_se_vector_rho0_w100_s1 done         42.7s  elapsed 116.1 min 
+[run1 57/73] pareto_par_win_coarse_ttas_T1_pin_wd1024_wb8_sl64_se_vector_rho0_w100_s1 done         46.4s  elapsed 116.9 min 
+[run1 58/73] pareto_par_win_fine_ttas_T1_pin_wd1024_wb8_se_vector_rho0_w100_s1 done         44.5s  elapsed 117.7 min 
+[run1 59/73] pareto_par_win_fine_ttas_T1_pin_wd4096_wb4_se_vector_rho0_w100_s1 done         30.9s  elapsed 118.2 min 
+[run1 60/73] pareto_par_win_coarse_ttas_T1_pin_wd16384_wb16_sl64_se_vector_rho0_w100_s1 done         30.7s  elapsed 118.7 min 
+[run1 61/73] pareto_par_win_coarse_ttas_T1_pin_wd16384_wb16_se_vector_rho0_w100_s1 done         30.2s  elapsed 119.2 min 
+[run1 62/73] pareto_par_win_coarse_ttas_T1_pin_wd4096_wb16_se_vector_rho0_w100_s1 done         29.2s  elapsed 119.7 min 
+[run1 63/73] pareto_par_win_fine_ttas_T1_pin_wd1024_wb4_sl64_se_vector_rho0_w100_s1 done         45.7s  elapsed 120.4 min 
+[run1 64/73] pareto_par_win_fine_ttas_T1_pin_wd4096_wb4_sl64_se_vector_rho0_w100_s1 done         30.8s  elapsed 120.9 min 
+[run1 65/73] pareto_par_win_fine_ttas_T8_pin_wd4096_wb16_sl64_se_vector_rho0_w100_s1 done         23.3s  elapsed 121.3 min 
+[run1 66/73] pareto_par_win_fine_ttas_T8_pin_wd16384_wb4_se_vector_rho0_w100_s1 done         27.1s  elapsed 121.8 min 
+[run1 67/73] pareto_par_win_coarse_ttas_T8_pin_wd1024_wb16_se_vector_rho0_w100_s1 done         43.6s  elapsed 122.5 min 
+[run1 68/73] pareto_par_win_fine_ttas_T1_pin_wd16384_wb8_se_vector_rho0_w100_s1 done         32.6s  elapsed 123.1 min 
+[run1 69/73] pareto_par_win_fine_ttas_T1_pin_wd1024_wb16_se_vector_rho0_w100_s1 done         41.6s  elapsed 123.8 min 
+[run1 70/73] pareto_par_win_coarse_ttas_T1_pin_wd1024_wb4_se_vector_rho0_w100_s1 done         53.8s  elapsed 124.7 min 
+[run1 71/73] pareto_par_win_coarse_ttas_T1_pin_wd4096_wb8_sl64_se_vector_rho0_w100_s1 done         29.3s  elapsed 125.1 min 
+[run1 72/73] pareto_par_win_fine_ttas_T8_pin_wd1024_wb16_se_vector_rho0_w100_s1 done         61.0s  elapsed 126.2 min 
+[run1 73/73] pareto_par_win_coarse_ttas_T1_pin_wd16384_wb4_se_vector_rho0_w100_s1 done         30.4s  elapsed 126.7 min 
+
+all configurations done, results in /work/results/dangnhh_mac
+
+==================== stage: window-threads ====================
+
+>>> thread curve, scalar preset
+    /usr/bin/python3 tools/run_experiments.py --platform dangnhh_mac --grid window --lists win_coarse_ttas,win_fine_ttas --window-divs 4096 --window-batches 8 --window-threads 1,2,4,8 --window-slacks off --window-skip-empty --skip-timeouts
+platform dangnhh_mac: 11 configurations x 1 pass(es), threads [1, 2, 4, 8], lists ['win_coarse_ttas', 'win_fine_ttas']
+[run1 1/11] par_win_fine_ttas_T2_pin_wd4096_wb8_se_time_rho0_w100_s1       done         19.7s  elapsed 0.3 min 
+[run1 5/11] par_win_coarse_ttas_T4_pin_wd4096_wb8_se_time_rho0_w100_s1     done         12.7s  elapsed 0.5 min 
+[run1 6/11] par_win_coarse_ttas_T2_pin_wd4096_wb8_se_time_rho0_w100_s1     done         16.5s  elapsed 0.8 min 
+[run1 10/11] par_win_fine_ttas_T4_pin_wd4096_wb8_se_time_rho0_w100_s1       done         14.5s  elapsed 1.1 min 
+
+all configurations done, results in /work/results/dangnhh_mac
+
+>>> thread curve, vector preset
+    /usr/bin/python3 tools/run_experiments.py --platform dangnhh_mac --grid pareto-window --lists win_coarse_ttas,win_fine_ttas --window-divs 16384 --window-batches 12 --window-threads 1,2,4,8 --window-slacks 64 --window-skip-empty --skip-timeouts
+platform dangnhh_mac: 9 configurations x 1 pass(es), threads [1, 2, 4, 8], lists ['win_coarse_ttas', 'win_fine_ttas']
+[run1 1/9] pareto_par_win_fine_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         27.8s  elapsed 0.5 min 
+[run1 2/9] pareto_par_win_fine_ttas_T1_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         31.9s  elapsed 1.0 min 
+[run1 3/9] pareto_par_win_coarse_ttas_T8_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         20.2s  elapsed 1.3 min 
+[run1 4/9] pareto_par_win_coarse_ttas_T4_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         12.5s  elapsed 1.5 min 
+[run1 5/9] pareto_par_win_coarse_ttas_T2_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         19.0s  elapsed 1.9 min 
+[run1 6/9] pareto_par_win_fine_ttas_T2_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         20.9s  elapsed 2.2 min 
+[run1 8/9] pareto_par_win_fine_ttas_T4_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         14.1s  elapsed 2.4 min 
+[run1 9/9] pareto_par_win_coarse_ttas_T1_pin_wd16384_wb12_sl64_se_vector_rho0_w100_s1 done         30.5s  elapsed 2.9 min 
+
+all configurations done, results in /work/results/dangnhh_mac
+
+==================== stage: alt ====================
+
+>>> ALT landmark heuristic (results/dangnhh_mac/alt/)
+    /usr/bin/python3 tools/alt_experiment.py --platform dangnhh_mac
+
+>>> t_seq_base
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 0 --w 100 --algo seq --out /work/results/dangnhh_mac/alt/t_seq_base.csv
+
+>>> t_seq_alt4
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 0 --w 100 --heuristic alt --landmarks 4 --alt-active 4 --algo seq --out /work/results/dangnhh_mac/alt/t_seq_alt4.csv
+ALT: 4 landmarks (time), 4 active per query, built in 88 ms, table hash 48704aa50a0564f6, 6.0 MB
+
+>>> t_win_coarse_ttas_T1_base
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 0 --w 100 --algo par --threads 1 --list win_coarse_ttas --cpus 0 --window-div 4096 --batch 8 --window-slack -1 --window-skip-empty --out /work/results/dangnhh_mac/alt/t_win_coarse_ttas_T1_base.csv
+
+>>> t_win_coarse_ttas_T1_alt4
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 0 --w 100 --heuristic alt --landmarks 4 --alt-active 4 --algo par --threads 1 --list win_coarse_ttas --cpus 0 --window-div 4096 --batch 8 --window-slack -1 --window-skip-empty --out /work/results/dangnhh_mac/alt/t_win_coarse_ttas_T1_alt4.csv
+ALT: 4 landmarks (time), 4 active per query, built in 89 ms, table hash 48704aa50a0564f6, 6.0 MB
+
+>>> t_win_coarse_ttas_T8_base
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 0 --w 100 --algo par --threads 8 --list win_coarse_ttas --cpus 0,1,2,3,4,5,6,7 --window-div 4096 --batch 8 --window-slack -1 --window-skip-empty --out /work/results/dangnhh_mac/alt/t_win_coarse_ttas_T8_base.csv
+
+>>> t_win_coarse_ttas_T8_alt4
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 0 --w 100 --heuristic alt --landmarks 4 --alt-active 4 --algo par --threads 8 --list win_coarse_ttas --cpus 0,1,2,3,4,5,6,7 --window-div 4096 --batch 8 --window-slack -1 --window-skip-empty --out /work/results/dangnhh_mac/alt/t_win_coarse_ttas_T8_alt4.csv
+ALT: 4 landmarks (time), 4 active per query, built in 89 ms, table hash 48704aa50a0564f6, 6.0 MB
+
+>>> t_win_fine_ttas_T1_base
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 0 --w 100 --algo par --threads 1 --list win_fine_ttas --cpus 0 --window-div 4096 --batch 8 --window-slack -1 --window-skip-empty --out /work/results/dangnhh_mac/alt/t_win_fine_ttas_T1_base.csv
+
+>>> t_win_fine_ttas_T1_alt4
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 0 --w 100 --heuristic alt --landmarks 4 --alt-active 4 --algo par --threads 1 --list win_fine_ttas --cpus 0 --window-div 4096 --batch 8 --window-slack -1 --window-skip-empty --out /work/results/dangnhh_mac/alt/t_win_fine_ttas_T1_alt4.csv
+ALT: 4 landmarks (time), 4 active per query, built in 91 ms, table hash 48704aa50a0564f6, 6.0 MB
+
+>>> t_win_fine_ttas_T8_base
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 0 --w 100 --algo par --threads 8 --list win_fine_ttas --cpus 0,1,2,3,4,5,6,7 --window-div 4096 --batch 8 --window-slack -1 --window-skip-empty --out /work/results/dangnhh_mac/alt/t_win_fine_ttas_T8_base.csv
+
+>>> t_win_fine_ttas_T8_alt4
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 0 --w 100 --heuristic alt --landmarks 4 --alt-active 4 --algo par --threads 8 --list win_fine_ttas --cpus 0,1,2,3,4,5,6,7 --window-div 4096 --batch 8 --window-slack -1 --window-skip-empty --out /work/results/dangnhh_mac/alt/t_win_fine_ttas_T8_alt4.csv
+ALT: 4 landmarks (time), 4 active per query, built in 101 ms, table hash 48704aa50a0564f6, 6.0 MB
+
+>>> d_seq_base
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_dist.csv --obj dist --rho 0 --w 100 --algo seq --out /work/results/dangnhh_mac/alt/d_seq_base.csv
+
+>>> d_seq_alt4
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_dist.csv --obj dist --rho 0 --w 100 --heuristic alt --landmarks 4 --alt-active 4 --algo seq --out /work/results/dangnhh_mac/alt/d_seq_alt4.csv
+ALT: 4 landmarks (dist), 4 active per query, built in 87 ms, table hash d7f8baf3e9e044a7, 6.0 MB
+
+>>> q_seq_rho0_w120_base
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 0 --w 120 --algo seq --out /work/results/dangnhh_mac/alt/q_seq_rho0_w120_base.csv
+
+>>> q_seq_rho0_w120_alt4
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 0 --w 120 --heuristic alt --landmarks 4 --alt-active 4 --algo seq --out /work/results/dangnhh_mac/alt/q_seq_rho0_w120_alt4.csv
+ALT: 4 landmarks (time), 4 active per query, built in 90 ms, table hash 48704aa50a0564f6, 6.0 MB
+
+>>> q_seq_rho0_w150_base
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 0 --w 150 --algo seq --out /work/results/dangnhh_mac/alt/q_seq_rho0_w150_base.csv
+
+>>> q_seq_rho0_w150_alt4
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 0 --w 150 --heuristic alt --landmarks 4 --alt-active 4 --algo seq --out /work/results/dangnhh_mac/alt/q_seq_rho0_w150_alt4.csv
+ALT: 4 landmarks (time), 4 active per query, built in 89 ms, table hash 48704aa50a0564f6, 6.0 MB
+
+>>> q_seq_rho250_w100_base
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 250 --w 100 --algo seq --out /work/results/dangnhh_mac/alt/q_seq_rho250_w100_base.csv
+
+>>> q_seq_rho250_w100_alt4
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 250 --w 100 --heuristic alt --landmarks 4 --alt-active 4 --algo seq --out /work/results/dangnhh_mac/alt/q_seq_rho250_w100_alt4.csv
+ALT: 4 landmarks (time), 4 active per query, built in 88 ms, table hash 48704aa50a0564f6, 6.0 MB
+
+>>> q_seq_rho250_w120_base
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 250 --w 120 --algo seq --out /work/results/dangnhh_mac/alt/q_seq_rho250_w120_base.csv
+
+>>> q_seq_rho250_w120_alt4
+    /work/build/bench --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries.csv --reps 5 --platform dangnhh_mac --golden /work/config/golden_time.csv --obj time --rho 250 --w 120 --heuristic alt --landmarks 4 --alt-active 4 --algo seq --out /work/results/dangnhh_mac/alt/q_seq_rho250_w120_alt4.csv
+ALT: 4 landmarks (time), 4 active per query, built in 91 ms, table hash 48704aa50a0564f6, 6.0 MB
+
+>>> v_seq_base
+    /work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --reps 3 --platform dangnhh_mac --algo seq --out /work/results/dangnhh_mac/alt/v_seq_base.csv
+
+>>> v_win_coarse_ttas_T8_base
+    /work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --reps 3 --platform dangnhh_mac --algo par --threads 8 --list win_coarse_ttas --cpus 0,1,2,3,4,5,6,7 --window-div 16384 --batch 12 --window-slack 64 --window-skip-empty --out /work/results/dangnhh_mac/alt/v_win_coarse_ttas_T8_base.csv
+
+>>> v_seq_alt4
+    /work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --reps 3 --platform dangnhh_mac --algo seq --heuristic alt --landmarks 4 --alt-active 4 --out /work/results/dangnhh_mac/alt/v_seq_alt4.csv
+ALT: 4 landmarks (time and dist), 4 active per query, built in 173 ms, hashes 48704aa50a0564f6/d7f8baf3e9e044a7
+
+>>> v_win_coarse_ttas_T8_alt4
+    /work/build/bench_pareto --snapshot /work/data/snapshot_hcmc --profile /work/config/profile.csv --queries /work/config/queries_pareto.csv --golden /work/config/golden_pareto.csv --reps 3 --platform dangnhh_mac --algo par --threads 8 --list win_coarse_ttas --cpus 0,1,2,3,4,5,6,7 --window-div 16384 --batch 12 --window-slack 64 --window-skip-empty --heuristic alt --landmarks 4 --alt-active 4 --out /work/results/dangnhh_mac/alt/v_win_coarse_ttas_T8_alt4.csv
+ALT: 4 landmarks (time and dist), 4 active per query, built in 172 ms, hashes 48704aa50a0564f6/d7f8baf3e9e044a7
+# ALT landmark heuristic: dangnhh_mac, 8 threads for the parallel rows (scalar preset divisor 4096, batch 8)
+
+Sequential heap with the base heuristic: 923.0 ms per full query set (median of 5 repetitions); every speedup below is relative to it, from this same run.
+ALT: 4 landmarks, 4 active per query, static free-flow bound, ALT bound alone.
+
+## 1. Scalar, time objective, exact heuristic
+
+| configuration | total ms | speedup vs base heap | expansions / query | peak MB | ALT build ms | non-optimal / checked |
+|---|---|---|---|---|---|---|
+| seq_base | 923.0 | 1.00 | 23026 | 83 | - | 0 / 2250 |
+| seq_alt4 | 575.9 | 1.60 | 17306 | 83 | 88.2 | 0 / 2250 |
+| win_coarse_ttas_T1_base | 1557.5 | 0.59 | 23026 | 83 | - | 0 / 2250 |
+| win_coarse_ttas_T1_alt4 | 861.4 | 1.07 | 17330 | 83 | 89.5 | 0 / 2250 |
+| win_coarse_ttas_T8_base | 2385.5 | 0.39 | 23773 | 83 | - | 0 / 2250 |
+| win_coarse_ttas_T8_alt4 | 2100.8 | 0.44 | 18827 | 83 | 88.6 | 0 / 2250 |
+| win_fine_ttas_T1_base | 1813.3 | 0.51 | 23026 | 83 | - | 0 / 2250 |
+| win_fine_ttas_T1_alt4 | 1057.6 | 0.87 | 17330 | 85 | 91.3 | 0 / 2250 |
+| win_fine_ttas_T8_base | 4502.4 | 0.21 | 23528 | 84 | - | 0 / 2250 |
+| win_fine_ttas_T8_alt4 | 3621.9 | 0.25 | 18635 | 82 | 100.5 | 0 / 2250 |
+
+Expansions and sequential time per distance bin (time objective):
+
+| bin | exp/query base | exp/query ALT4 | ms base | ms ALT4 |
+|---|---|---|---|---|
+| 0 | 2070 | 1325 | 36.0 | 18.4 |
+| 1 | 9990 | 6858 | 86.8 | 48.6 |
+| 2 | 27461 | 19614 | 120.1 | 70.6 |
+| 3 | 58922 | 42669 | 261.4 | 157.1 |
+| 4 | 92587 | 74452 | 418.2 | 281.5 |
+
+## 2. Scalar, distance objective (sequential)
+
+| configuration | total ms | expansions / query | non-optimal / checked |
+|---|---|---|---|
+| seq_base | 442.0 | 10567 | 0 / 2250 |
+| seq_alt4 | 192.9 | 6139 | 0 / 2250 |
+
+## 3. Heuristic quality (sequential, time objective)
+
+| noise permille | inflation % | heuristic | expansions / query | mean gap ppm | non-optimal share | max gap ppm |
+|---|---|---|---|---|---|---|
+| 0 | 120 | base | 18469 | 48 | 1.8% | 15262 |
+| 0 | 120 | alt4 | 16265 | 3164 | 17.3% | 127359 |
+| 0 | 150 | base | 13069 | 2036 | 7.8% | 115257 |
+| 0 | 150 | alt4 | 17841 | 15537 | 39.8% | 232317 |
+| 250 | 100 | base | 30857 | 243 | 2.9% | 24932 |
+| 250 | 100 | alt4 | 32551 | 5290 | 20.9% | 121949 |
+| 250 | 120 | base | 26203 | 1851 | 8.7% | 80453 |
+| 250 | 120 | alt4 | 29677 | 18406 | 38.2% | 285014 |
+
+## 4. Vector search (Pareto), exact heuristic
+
+| configuration | total ms | speedup vs base seq | expansions / query | hypervolume ratio (mean) | exact-front rows | peak MB | ALT build ms |
+|---|---|---|---|---|---|---|---|
+| seq_base | 4063.4 | 1.00 | 230163 | 1.0000 | 171 / 171 | 86 | - |
+| seq_alt4 | 1627.5 | 2.50 | 135934 | 1.0000 | 171 / 171 | 86 | 173.3 |
+| win_coarse_ttas_T8_base | 3604.6 | 1.13 | 230320 | 1.0000 | 171 / 171 | 94 | - |
+| win_coarse_ttas_T8_alt4 | 3655.9 | 1.11 | 138965 | 1.0000 | 171 / 171 | 90 | 171.7 |
+
+## Check
+
+All exact configurations equal the golden costs / fronts.
+
+written: /work/results/dangnhh_mac/alt/alt_summary.md
+
+==================== stage: analyze ====================
+
+>>> analysis (writes results/dangnhh_mac/analysis/)
+    /usr/bin/python3 tools/analyze.py --platform dangnhh_mac
+dangnhh_mac: 149 scalar configurations, 670500 rows -> /work/results/dangnhh_mac/analysis
+dangnhh_mac: 22 vector configurations, 6270 rows -> /work/results/dangnhh_mac/analysis
+dangnhh_mac: 5 plain-list vector configurations, 360 rows -> /work/results/dangnhh_mac/analysis/pareto_plain
+dangnhh_mac: windowed-list sweeps -> /work/results/dangnhh_mac/analysis/window_summary.md
+
+>>> report figures and tables (writes report/generated/dangnhh_mac/)
+    /usr/bin/python3 tools/make_report_figures.py --platform dangnhh_mac
+wrote /work/report/generated/dangnhh_mac/fig_plain_speedup.pdf
+wrote /work/report/generated/dangnhh_mac/fig_window_threads.pdf
+skip: window sweep grid
+wrote /work/report/generated/dangnhh_mac/fig_memory.pdf
+wrote /work/report/generated/dangnhh_mac/tab_sensitivity.tex
+wrote /work/report/generated/dangnhh_mac/fig_sensitivity.pdf
+wrote /work/report/generated/dangnhh_mac/tab_vector_quality.tex
+skip: /work/results/dangnhh_mac/opt_diag/opt_diag_summary.md not found
+skip: no list-profile files
+skip: /work/results/dangnhh_mac/ex2/ex2_bench.csv not found
+skip: no ex2 benchmark data
+
+Done: vector, vector-plain, window-sweep, window-threads, alt, analyze. Send back results/dangnhh_mac/ (or results/dangnhh_mac/analysis/ if the CSVs are too large).
+
+=== ex2bench only 2026-12-04T12:28:33+07:00 ===
+ Container parallel_program_ex3-exp-run-8fffef48f0fc Creating 
+ Container parallel_program_ex3-exp-run-8fffef48f0fc Created 
+
+==================== stage: ex2bench ====================
+
+>>> Section-2 list benchmark (results/dangnhh_mac/ex2/ex2_bench.csv)
+    /work/build/ex2_list bench --platform dangnhh_mac --out /work/results/dangnhh_mac/ex2/ex2_bench.csv.partial --threads 1,2,4,8 --reps 10
+===Fine-grained Test Correctness===
+[PASS] Test 1: Kiểm tra tính bất biến và chống trùng lặp khi chạy đơn luồng
+[PASS] Test 2: Kiểm tra chống mất dữ liệu với 4,000 thao tác đồng thời
+[PASS] Test 3: Kiểm tra ước lượng 200,000 thao tác dồng thời, tranh chấp cao
+[PASS] Test 4: Kiểm tra Deadlock Freedom trên các Node liền kề
+ALL FINE-GRAINED STRATEGY TEST PASSED
+===Optimistic Test Correctness===
+[PASS] Test 1: Kiểm tra tính bất biến và chống trùng lặp khi chạy đơn luồng
+[PASS] Test 2: Kiểm tra chống mất dữ liệu với 4,000 thao tác đồng thời
+[PASS] Test 3: Kiểm tra ước lượng 200,000 thao tác dồng thời, tranh chấp cao
+[PASS] Test 4: Kiểm tra Deadlock Freedom trên các Node liền kề
+ALL OPTIMISTIC STRATEGY TEST PASSED
+ALL EX2 CHECKS PASSED
+Đang chạy đánh giá 4 kịch bản trên Fine-Grained và Optimistic
+-> Dang chay: 1. Read-Heavy (90/10)...
+-> Dang chay: 2. Write-Heavy (40/60)...
+-> Dang chay: 3a. High Contention...
+-> Dang chay: 3b. Low Contention...
+-> Dang chay: 4. Scaling (1T)...
+-> Dang chay: 4. Scaling (2T)...
+-> Dang chay: 4. Scaling (4T)...
+-> Dang chay: 4. Scaling (8T)...
+-> Dang chay: 4. Scaling (16T)...
+
+========================================================================================================
+Scenario                Strategy                 Threads      Keys     Time (ms)       Ops/sec P99 (us)
+--------------------------------------------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tools/experiment.py", line 209, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/tools/experiment.py", line 203, in main
+    FUNCS[stage](a)
+  File "/work/tools/experiment.py", line 165, in stage_ex2bench
+    os.replace(out + ".partial", out)
+FileNotFoundError: [Errno 2] No such file or directory: '/work/results/dangnhh_mac/ex2/ex2_bench.csv.partial' -> '/work/results/dangnhh_mac/ex2/ex2_bench.csv'
+
+
+=== ex2bench retry after image rebuild 2026-12-04T12:29:46+07:00 ===
+ Container parallel_program_ex3-exp-run-61301c64fcaa Creating 
+ Container parallel_program_ex3-exp-run-61301c64fcaa Created 
+
+==================== stage: ex2bench ====================
+
+>>> Section-2 list benchmark (results/dangnhh_mac/ex2/ex2_bench.csv)
+    /work/build/ex2_list bench --platform dangnhh_mac --out /work/results/dangnhh_mac/ex2/ex2_bench.csv.partial --threads 1,2,4,8 --reps 10
+Benchmark Section 2: 10 lần đo + 1 lần khởi động mỗi cấu hình, nền tảng 'dangnhh_mac'
+Scenario                Strategy       Threads    Keys      Med ms     Q1 ms     Q3 ms       Ops/s   P99 us
+1. Read-Heavy (90/10)   Fine-Grained         8    1000      645.31    620.04    741.62      124044    640.46
+1. Read-Heavy (90/10)   Optimistic           8    1000       39.48     39.04     40.22     2026518     29.48
+2. Write-Heavy (40/60)  Fine-Grained         8    1000      622.65    610.25    642.56      128515    610.50
+2. Write-Heavy (40/60)  Optimistic           8    1000       41.27     40.87     43.88     1938380     32.15
+3a. High Contention     Fine-Grained         8      40       33.68     32.65     34.31     2375123    129.96
+3a. High Contention     Optimistic           8      40       36.71     35.20     37.29     2179497    114.50
+3b. Low Contention      Fine-Grained         8    4000     1306.02   1297.78   1569.05       61255    472.81
+3b. Low Contention      Optimistic           8    4000      246.92    233.20    283.79      324036    116.10
+4. Scaling (1T)         Fine-Grained         1    1000      174.02    172.72    175.61      459729      4.17
+4. Scaling (1T)         Optimistic           1    1000      103.46    102.13    105.39      773310      2.46
+4. Scaling (2T)         Fine-Grained         2    1000      340.11    338.70    352.06      235215     39.04
+4. Scaling (2T)         Optimistic           2    1000       70.52     68.76     75.89     1134490      5.04
+4. Scaling (4T)         Fine-Grained         4    1000      722.74    515.96    783.87      110725    234.62
+4. Scaling (4T)         Optimistic           4    1000       45.35     43.97     48.43     1764019      9.23
+4. Scaling (8T)         Fine-Grained         8    1000      644.26    626.27    670.97      124189    632.46
+4. Scaling (8T)         Optimistic           8    1000       54.26     48.29     75.09     1487167     37.63
+-> đã ghi /work/results/dangnhh_mac/ex2/ex2_bench.csv.partial
+
+Done: ex2bench. Send back results/dangnhh_mac/ (or results/dangnhh_mac/analysis/ if the CSVs are too large).

@@ -1,0 +1,13 @@
+platform,list,threads,pinned,bin,median_ms,speedup_vs_heap,speedup_vs_T1,efficiency
+ryzen-wsl2,coarse_ttas,1,1,0,26.639,0.476,1.000,1.000
+ryzen-wsl2,coarse_ttas,1,1,1,326.316,0.175,1.000,1.000
+ryzen-wsl2,coarse_ttas,1,1,all,352.619,0.198,1.000,1.000
+ryzen-wsl2,coarse_ttas,6,1,0,36.715,0.345,0.726,0.121
+ryzen-wsl2,coarse_ttas,6,1,1,336.904,0.170,0.969,0.161
+ryzen-wsl2,coarse_ttas,6,1,all,372.483,0.187,0.947,0.158
+ryzen-wsl2,fine_ttas,1,1,0,39.494,0.321,1.000,1.000
+ryzen-wsl2,fine_ttas,1,1,1,457.817,0.125,1.000,1.000
+ryzen-wsl2,fine_ttas,1,1,all,497.311,0.140,1.000,1.000
+ryzen-wsl2,fine_ttas,6,1,0,22.151,0.572,1.783,0.297
+ryzen-wsl2,fine_ttas,6,1,1,175.664,0.326,2.606,0.434
+ryzen-wsl2,fine_ttas,6,1,all,197.815,0.353,2.514,0.419

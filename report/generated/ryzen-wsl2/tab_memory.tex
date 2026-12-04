@@ -1,0 +1,21 @@
+\begin{tabular}{lr}
+\toprule
+danh sách & RSS đỉnh (MB) \\
+\midrule
+\multicolumn{2}{l}{\emph{scalar, 6 luồng}} \\
+\texttt{coarse\_std\_mutex} & 80 \\
+\texttt{coarse\_ticket} & 80 \\
+\texttt{coarse\_ttas} & 80 \\
+\texttt{fine\_std\_mutex} & 80 \\
+\texttt{fine\_ticket} & 80 \\
+\texttt{fine\_ttas} & 80 \\
+\texttt{opt\_std\_mutex} & 80 \\
+\texttt{opt\_ttas} & 118 \\
+\texttt{seq (heap)} & 80 \\
+\multicolumn{2}{l}{\emph{vector có cửa sổ}} \\
+\texttt{seq (heap)} & 87 \\
+\texttt{win\_coarse\_ttas} & 99 \\
+\texttt{win\_fine\_ttas} & 104 \\
+\texttt{win\_opt\_ttas} & 978 \\
+\bottomrule
+\end{tabular}

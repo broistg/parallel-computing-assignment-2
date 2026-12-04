@@ -136,7 +136,7 @@ def window_sweep(base, out):
         by_threads = defaultdict(dict)  # threads -> {(divisor, batch): speedup}; slack off, no skip-empty: the plain sweep grid
         for n, v in data.items():
             lst, t, wd, wb, sl = analyze.window_describe(n)
-            if lst != "win_coarse_ttas" or sl not in ("off", "") or "all" not in v["batch"] or not wd:
+            if lst != "win_coarse_ttas" or not sl.startswith("off") or "all" not in v["batch"] or not wd:
                 continue
             by_threads[t][(int(wd), int(wb))] = seq["batch"]["all"] / v["batch"]["all"]
         if not by_threads:
@@ -358,7 +358,7 @@ def ex2_bench(base, out):
         ms = [float(r["elapsed_ms"]) for r in g]
         return {"med": quant(ms, 0.5), "q1": quant(ms, 0.25), "q3": quant(ms, 0.75), "ops": int(g[0]["total_ops"]),
                 "p99": quant([float(r["p99_us"]) for r in g], 0.5), "n": len(g)}
-    cells = sorted({(k[0], k[1], k[2]) for k in groups})
+    cells = sorted({(k[0], k[1], k[2]) for k in groups}, key=lambda c: (c[0].split(" (")[0], int(c[1]), int(c[2])))
     lines = ["\\begin{tabular}{lrrrrrrr}", "\\toprule",
              "kịch bản & luồng & khóa & Fine (ms) & Optimistic (ms) & Fine / Opt & P99 Fine ($\\mu$s) & P99 Opt ($\\mu$s) \\\\", "\\midrule"]
     for (sc, th, kr) in cells:

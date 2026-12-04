@@ -1,0 +1,16 @@
+platform,config,algo,list,threads,pinned,rho,w,seed,bin,median_ms,q1_ms,q3_ms,n
+ryzen-wsl2,pareto_par_coarse_ttas_T1_pin_vector_rho0_w100_s1,par,coarse_ttas,1,1,0,100,1,0,26.639,26.471,26.991,3
+ryzen-wsl2,pareto_par_coarse_ttas_T1_pin_vector_rho0_w100_s1,par,coarse_ttas,1,1,0,100,1,1,326.316,325.253,328.128,3
+ryzen-wsl2,pareto_par_coarse_ttas_T1_pin_vector_rho0_w100_s1,par,coarse_ttas,1,1,0,100,1,all,352.619,352.075,354.598,3
+ryzen-wsl2,pareto_par_coarse_ttas_T6_pin_vector_rho0_w100_s1,par,coarse_ttas,6,1,0,100,1,0,36.715,36.147,37.032,3
+ryzen-wsl2,pareto_par_coarse_ttas_T6_pin_vector_rho0_w100_s1,par,coarse_ttas,6,1,0,100,1,1,336.904,336.296,340.731,3
+ryzen-wsl2,pareto_par_coarse_ttas_T6_pin_vector_rho0_w100_s1,par,coarse_ttas,6,1,0,100,1,all,372.483,372.443,377.195,3
+ryzen-wsl2,pareto_par_fine_ttas_T1_pin_vector_rho0_w100_s1,par,fine_ttas,1,1,0,100,1,0,39.494,38.815,39.766,3
+ryzen-wsl2,pareto_par_fine_ttas_T1_pin_vector_rho0_w100_s1,par,fine_ttas,1,1,0,100,1,1,457.817,445.632,458.286,3
+ryzen-wsl2,pareto_par_fine_ttas_T1_pin_vector_rho0_w100_s1,par,fine_ttas,1,1,0,100,1,all,497.311,484.446,498.052,3
+ryzen-wsl2,pareto_par_fine_ttas_T6_pin_vector_rho0_w100_s1,par,fine_ttas,6,1,0,100,1,0,22.151,21.737,22.277,3
+ryzen-wsl2,pareto_par_fine_ttas_T6_pin_vector_rho0_w100_s1,par,fine_ttas,6,1,0,100,1,1,175.664,172.104,185.911,3
+ryzen-wsl2,pareto_par_fine_ttas_T6_pin_vector_rho0_w100_s1,par,fine_ttas,6,1,0,100,1,all,197.815,193.840,208.188,3
+ryzen-wsl2,pareto_seq_vector_rho0_w100_s1,seq,pq,1,0,0,100,1,0,12.678,12.589,12.830,3
+ryzen-wsl2,pareto_seq_vector_rho0_w100_s1,seq,pq,1,0,0,100,1,1,57.249,56.975,58.262,3
+ryzen-wsl2,pareto_seq_vector_rho0_w100_s1,seq,pq,1,0,0,100,1,all,69.749,69.564,71.004,3
