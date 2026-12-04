@@ -136,7 +136,7 @@ def window_sweep(base, out):
         by_threads = defaultdict(dict)  # threads -> {(divisor, batch): speedup}; slack off, no skip-empty: the plain sweep grid
         for n, v in data.items():
             lst, t, wd, wb, sl = analyze.window_describe(n)
-            if lst != "win_coarse_ttas" or sl not in ("off", "") or "all" not in v["batch"] or not wd:
+            if lst != "win_coarse_ttas" or not sl.startswith("off") or "all" not in v["batch"] or not wd:
                 continue
             by_threads[t][(int(wd), int(wb))] = seq["batch"]["all"] / v["batch"]["all"]
         if not by_threads:
